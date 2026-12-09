@@ -22,14 +22,16 @@ SERVICES = {
 }
 
 
-def payload(reviewer, title, basis, content):
+def payload(reviewer, title, basis, content, jev_questions=None):
     state = {"title": title, basis: content}
     if reviewer == "jev":
+        questions = QUESTIONS if jev_questions is None else jev_questions
         return {
             "model": MODEL,
             "state": {**state, "coding_rule": RULE},
             "questions": {
-                k: {"type": "noul", "instructions": v} for k, v in QUESTIONS.items()
+                k: {"type": "noul", "instructions": v} if isinstance(v, str) else v
+                for k, v in questions.items()
             },
         }
     rubric = {k: QUESTIONS[k] for k in PRIMARY}
@@ -50,9 +52,41 @@ def payload(reviewer, title, basis, content):
     }
 
 
-def rate(task, cache):
+def unpack_jev(questions, answers):
+    if set(questions) != set(answers):
+        raise ValueError("Incomplete Jev answers")
+    scores = {}
+    for key, question in questions.items():
+        answer = answers[key]
+        if question["type"] == "noul":
+            value = float(answer["noul"])
+            if not 0 <= value <= 1:
+                raise ValueError(f"Invalid probability for {key}")
+            scores[key] = value
+            continue
+        levels = range(len(question["criteria"]))
+        probabilities = answer["probabilities"]
+        if set(probabilities) != {str(i) for i in levels}:
+            raise ValueError(f"Missing level probabilities for {key}")
+        values = [float(probabilities[str(i)]) for i in levels]
+        value, confidence = float(answer["score"]), float(answer["confidence"])
+        if not (
+            0 <= value <= max(levels)
+            and 0 <= confidence <= 1
+            and all(0 <= p <= 1 for p in values)
+            and abs(sum(values) - 1) <= 0.0051 * len(values)
+        ):
+            raise ValueError(f"Invalid graded answer for {key}")
+        scores[key] = value
+        scores[f"{key}_confidence"] = confidence
+        for i in levels:
+            scores[f"{key}_p{i}"] = values[i]
+    return scores
+
+
+def rate(task, cache, jev_questions=None):
     pid, title, basis, content, reviewer = task
-    query = payload(reviewer, title, basis, content)
+    query = payload(reviewer, title, basis, content, jev_questions)
     body = json.dumps(query, sort_keys=True, ensure_ascii=False).encode()
     signature = digest(body)
     file = cache / f"{local_name(pid)}.{reviewer}.{basis}.{signature}.json"
@@ -88,11 +122,7 @@ def rate(task, cache):
                     "Provider returned unexpected model: " + str(reply.get("model"))
                 )
             if reviewer == "jev":
-                scores = {k: float(v["noul"]) for k, v in reply["answers"].items()}
-                if set(scores) != set(QUESTIONS) or not all(
-                    0 <= v <= 1 for v in scores.values()
-                ):
-                    raise ValueError("Invalid score set")
+                scores = unpack_jev(query["questions"], reply["answers"])
             else:
                 choice = reply["choices"][0]
                 if choice["finish_reason"] != "stop":

@@ -21,6 +21,8 @@ def render(source):
 
 def main(standalone=None):
     source = (ROOT / "ATTENTION.md").read_text()
+    word_audit = (ROOT / "ALIGNMENT-WORDS.md").read_text().split("\n## Population and draw")[0]
+    word_audit = word_audit.replace("# ", "## ", 1)
     lead, *sections = source.split("\n## ")
     hypotheses, detail = sections[0], sections[1:]
     measures = detail.pop(0)
@@ -44,7 +46,7 @@ figure{margin:22px 0;padding:20px 24px;border:1px solid var(--rule);background:#
     html = (
         f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f"<title>Where does AI research put its effort?</title><style>{styles}</style></head><body><main>"
-        f'<header>{render(lead)}</header>{figure_section()}{cluster_section(inline=standalone is not None)}{render("## " + measures)}<section class="hypotheses">{render("## " + hypotheses)}</section>'
+        f'<header>{render(lead)}</header><section id="alignment-word-audit">{render(word_audit)}</section>{figure_section()}{cluster_section(inline=standalone is not None)}{render("## " + measures)}<section class="hypotheses">{render("## " + hypotheses)}</section>'
         f'<h2>Evidence and methods</h2>{"".join(cards)}</main></body></html>'
     )
     (standalone or ROOT / "attention-overview.html").write_text(html + "\n")
