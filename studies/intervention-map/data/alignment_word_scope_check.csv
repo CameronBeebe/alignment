@@ -1,0 +1,9 @@
+paper_id,abstract_scope,evidence
+arxiv:2512.12652,yes,Human values and value alignment of agents are explicit research goals.
+arxiv:2410.04203,yes,Compares methods for optimizing models to human preferences.
+arxiv:2609.34929,unclear,Matching a specified sampling distribution could be instruction adherence or a generic distribution-matching capability.
+arxiv:2507.08967,yes,Adapts inference-time steering to human preferences.
+arxiv:2606.08486,no,Alignment refers to acoustic timing during speech recognition.
+arxiv:2509.25598,no,Optimizes step and outcome rewards for task success without a stated human-alignment or safety target.
+arxiv:2502.03781,no,Gaze guides image-domain adaptation for segmentation accuracy.
+arxiv:2204.00220,no,Aligns feature and class-weight directions for object localization.
