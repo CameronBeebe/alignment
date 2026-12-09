@@ -105,6 +105,7 @@ def retrieve(folder, only=None, selection="headline", rows=None):
         "fulltext_measures.csv",
         "fulltext_comparator_measures.csv",
         "fulltext_coverage_cases.csv",
+        "alignment_word_scores.csv",
     ]:
         release = ROOT / "results" / filename
         if release.exists():

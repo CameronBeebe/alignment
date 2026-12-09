@@ -14,6 +14,8 @@
 
 [Download the master dataset](results/paper_master.csv.gz) · [Column definitions, validation and reproduction](MASTER.md). The table joins ten Jev contribution and relevance ratings, a separate language-model focus score, semantic distances, topic assignments, and available review and coauthor data on each paper ID.
 
+[Full-paper audit of alignment wording](ALIGNMENT-WORDS.md) · [Results in the HTML overview](attention-overview.html#alignment-word-audit)
+
 ## Use the frozen study
 
 Run these commands from this directory with Python 3.12. The CSV tables open directly. The candidate archive ships in two binary parts. Analysis restores it automatically and verifies its SHA-256 against the original review design. To restore it separately with the Python standard library, run `python snapshot.py`. Installing dependencies once requires internet access. Subsequent analyses work offline.
