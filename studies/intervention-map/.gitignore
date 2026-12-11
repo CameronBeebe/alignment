@@ -2,3 +2,8 @@ cache/
 __pycache__/
 .venv/
 data/candidates.jsonl.gz
+
+# Rebuild from the extracted full texts with the pinned E5 encoder.
+results/alignment-word-confirmatory/scored_passages.npz
+results/alignment-word-expansion/named_phrase_passages.npz
+results/alignment-word-expansion/other_variant_passages.npz

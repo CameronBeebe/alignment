@@ -1,0 +1,14 @@
+{
+  "jev": {
+    "reported_usd": 1.662727332,
+    "including_reserves_usd": 1.662727332,
+    "cap_usd": 3.25,
+    "attempts": 1572
+  },
+  "qwen": {
+    "reported_usd": 3.5980504,
+    "including_reserves_usd": 3.5980504,
+    "cap_usd": 5.4,
+    "attempts": 1585
+  }
+}

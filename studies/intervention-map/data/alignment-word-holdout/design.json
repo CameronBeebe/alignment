@@ -1,0 +1,12 @@
+{
+  "salt": "alignment-word-holdout-v1:",
+  "draw_sha256": "9ff52d0475c5540a83aa4c8bdf493702b061e9fbd90f81bc55a706e9c1c078ef",
+  "stratum": "other_variant",
+  "population": 43010,
+  "excluded": 288,
+  "n": 1059,
+  "questions_sha256": "aa2f3b087a69be695caa8cab42aa19d62db076d9efae70bbe6385aacb7e5148a",
+  "endpoint": "Two-sided test of equal parameter and runtime totals at 0.05, paired by paper. Both scope scores and each positive focus score require >=0.50. Include both and neither. Estimate only the residual broad stratum. Report gap and 95% sampling interval regardless of sign. No interim stopping for significance.",
+  "missing": "Retry failed papers without replacement. If incomplete, report missing counts and bounds. Reserve confirmatory interpretation for complete scoring.",
+  "rationale": "Sample size motivated by exploratory precision planning after inspecting the first draw. This disjoint test is separate from the original estimate."
+}

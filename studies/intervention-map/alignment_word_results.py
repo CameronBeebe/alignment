@@ -82,9 +82,16 @@ def read_draw(draw, scores):
     return df
 
 
-def current_summary(draw, scores):
+def current_summary(draw, scores, exclude_pilot=False):
     df = read_draw(draw, scores)
-    for key in REPLACEMENTS.values():
+    if exclude_pilot:
+        # Conditional on the realized overlap, the remaining draws are SRSs
+        # from each stratum minus the entire frozen pilot frame of 32 IDs.
+        pilot = pd.read_csv(DRAW)
+        df = df.loc[~df.paper_id.isin(pilot.paper_id)].copy()
+        df["N_h"] -= df.stratum.map(pilot.groupby("stratum").size())
+        df["n_h"] = df.groupby("stratum").paper_id.transform("size")
+    for key in (*REPLACEMENTS.values(), "weights", "supervision", "scaffolding"):
         if not df[key].between(0, 1).all():
             raise ValueError(f"Missing or invalid {key}")
     frame = df.rename(columns={new: old for old, new in REPLACEMENTS.items()})

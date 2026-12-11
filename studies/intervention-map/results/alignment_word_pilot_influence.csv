@@ -1,0 +1,31 @@
+paper_id,stratum,sampling_weight,behavior_alignment,authors_claim_alignment,parameter_focus,runtime_focus,fraction_of_weight_total,fraction_of_runtime_total,ratio_if_out_of_scope,title
+arxiv:2409.19734,other_variant,1353.0625,0.63,0.7,0.09,0.27,0.0,0.0,3.122139477154604,T2Vs Meet VLMs: A Scalable Multimodal Dataset for Visual Harmfulness Recognition
+arxiv:2502.18679,other_variant,1353.0625,0.87,0.92,0.98,0.03,0.2689483818870737,0.0,2.282445116748119,Discriminative Finetuning of Generative Large Language Models without Reward Models and Human Preference Data
+arxiv:2509.25598,other_variant,1353.0625,0.66,0.89,0.93,0.06,0.2689483818870737,0.0,2.282445116748119,Hybrid Reward Normalization for Process-supervised Non-verifiable Agentic Tasks
+arxiv:2609.04665,other_variant,1353.0625,0.94,0.9,0.09,0.87,0.0,0.8396943604064852,19.476167432857487,Harness-agnostic detection and immunization of reward hacking in self-evolving language models
+arxiv:2307.03887,named_phrase,129.15625,0.88,0.84,0.95,0.13,0.025672402012547363,0.0,3.0419866573578465,"Improving Prototypical Visual Explanations with Reward Reweighing, Reselection, and Retraining"
+arxiv:2312.16430,named_phrase,129.15625,0.96,0.97,0.98,0.03,0.025672402012547363,0.0,3.0419866573578465,"Preference as Reward, Maximum Preference Optimization with Importance Sampling"
+arxiv:2401.00243,named_phrase,129.15625,0.96,0.97,0.96,0.05,0.025672402012547363,0.0,3.0419866573578465,Uncertainty-Penalized Reinforcement Learning from Human Feedback with Diverse Reward LoRA Ensembles
+arxiv:2403.04283,named_phrase,129.15625,0.97,0.99,0.12,0.74,0.0,0.08015281979675742,3.394193670806013,Proxy-RLHF: Decoupling Generation and Alignment in Large Language Model with Proxy
+arxiv:2405.09719,named_phrase,129.15625,0.96,0.97,0.48,0.16,0.0,0.0,3.122139477154604,Spectral Editing of Activations for Large Language Model Alignment
+arxiv:2405.11870,named_phrase,129.15625,0.97,0.98,0.98,0.03,0.025672402012547363,0.0,3.0419866573578465,Intuitive Fine-Tuning: Towards Simplifying Alignment into a Single Process
+arxiv:2407.19594,named_phrase,129.15625,0.94,0.96,0.93,0.04,0.025672402012547363,0.0,3.0419866573578465,Meta-Rewarding Language Models: Self-Improving Alignment with LLM-as-a-Meta-Judge
+arxiv:2410.03145,named_phrase,129.15625,0.95,0.98,0.98,0.04,0.025672402012547363,0.0,3.0419866573578465,Margin Matching Preference Optimization: Enhanced Model Alignment with Granular Feedback
+arxiv:2410.04203,named_phrase,129.15625,0.96,0.95,0.98,0.03,0.025672402012547363,0.0,3.0419866573578465,RainbowPO: A Unified Framework for Combining Improvements in Preference Optimization
+arxiv:2410.14940,named_phrase,129.15625,0.95,0.98,0.89,0.37,0.025672402012547363,0.0,3.0419866573578465,Baichuan Alignment Technical Report
+arxiv:2410.23223,named_phrase,129.15625,0.94,0.99,0.98,0.03,0.025672402012547363,0.0,3.0419866573578465,COMAL: A Convergent Meta-Algorithm for Aligning LLMs with General Preferences
+arxiv:2410.23953,named_phrase,129.15625,0.77,0.87,0.08,0.03,0.0,0.0,3.122139477154604,Representative Social Choice: From Learning Theory to AI Alignment
+arxiv:2504.11346,named_phrase,129.15625,0.62,0.82,0.7,0.05,0.025672402012547363,0.0,3.0419866573578465,Seedream 3.0 Technical Report
+arxiv:2506.09457,named_phrase,129.15625,0.95,0.96,0.92,0.03,0.025672402012547363,0.0,3.0419866573578465,Towards Bridging the Reward-Generation Gap in Direct Alignment Algorithms
+arxiv:2507.08967,named_phrase,129.15625,0.96,0.99,0.65,0.26,0.025672402012547363,0.0,3.0419866573578465,Self-Improving Model Steering
+arxiv:2510.18072,named_phrase,129.15625,0.89,0.88,0.98,0.03,0.025672402012547363,0.0,3.0419866573578465,Fine-tuning Flow Matching Generative Models with Intermediate Feedback
+arxiv:2511.04962,named_phrase,129.15625,0.85,0.65,0.03,0.05,0.0,0.0,3.122139477154604,Too Good to be Bad: On the Failure of LLMs to Role-Play Villains
+arxiv:2511.13788,named_phrase,129.15625,0.93,0.83,0.02,0.11,0.0,0.0,3.122139477154604,Scaling Patterns in Adversarial Alignment: Evidence from Multi-LLM Jailbreak Experiments
+arxiv:2512.12652,named_phrase,129.15625,0.96,0.98,0.16,0.09,0.0,0.0,3.122139477154604,Value-Aware Multiagent Systems
+arxiv:2603.20169,named_phrase,129.15625,0.8,0.67,0.96,0.19,0.025672402012547363,0.0,3.0419866573578465,EgoForge: Goal-Directed Egocentric World Simulator
+arxiv:2607.00572,named_phrase,129.15625,0.97,0.98,0.97,0.04,0.025672402012547363,0.0,3.0419866573578465,HARC: Coupling Harmfulness and Refusal Directions for Robust Safety Alignment
+arxiv:2608.29446,named_phrase,129.15625,0.85,0.73,0.06,0.17,0.0,0.0,3.122139477154604,Whose Assessment of Distress? Community Perspectives and LLM Alignment on Well-Being Posts
+arxiv:2609.19144,named_phrase,129.15625,0.97,0.98,0.98,0.04,0.025672402012547363,0.0,3.0419866573578465,A Zeroth-Order Paradigm for LLM Preference Alignment
+arxiv:2609.31215,named_phrase,129.15625,0.89,0.69,0.07,0.08,0.0,0.0,3.122139477154604,DIAL: Position-Debiased LLM Judges with Adaptive Human Preference Calibration
+arxiv:2610.17895,named_phrase,129.15625,0.88,0.7,0.55,0.66,0.025672402012547363,0.08015281979675742,3.3070565663806373,Interaction-as-a-Judge
+arxiv:2610.29380,named_phrase,129.15625,0.84,0.87,0.96,0.06,0.025672402012547363,0.0,3.0419866573578465,AdvFidelity: Unifying Preference Alignment and Few-Step Image Generation within Reinforcement Learning

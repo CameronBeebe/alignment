@@ -1,0 +1,30 @@
+{
+  "salt": "alignment-word-fresh-phrase-v1:",
+  "draw_sha256": "ec2ee093525da3414682e3dd7330addf366274d0dcf0e0597dca487f4b7f2987",
+  "sizes": {
+    "named_phrase": 512,
+    "other_variant": 1059
+  },
+  "frame": {
+    "named_phrase": 3848,
+    "other_variant": 43010
+  },
+  "core": {
+    "named_phrase": 240,
+    "other_variant": 600
+  },
+  "questions_sha256": "aa2f3b087a69be695caa8cab42aa19d62db076d9efae70bbe6385aacb7e5148a",
+  "qwen_rubric_sha256": "2a98d45e3729ff0c20845358aeb77e6b0fc0f27792e7d6a5a0fab0cc2fa43ad6",
+  "models": [
+    "jev-1.14.0",
+    "qwen/qwen3-30b-a3b-instruct-2507"
+  ],
+  "new_caps_usd": {
+    "jev": 3.25,
+    "qwen": 5.4
+  },
+  "primary": "Two-sided test of equal parameter and runtime totals at 0.05, paired by paper. Both scope scores and each positive focus score require >=0.50. Include both and neither. Estimate only the residual broad stratum. Report gap and 95% sampling interval regardless of sign. No interim stopping for significance.",
+  "missing": "Retry failed papers without replacement. If incomplete, report missing counts and bounds. Reserve confirmatory interpretation for complete scoring.",
+  "secondary": "Both models read the same new papers. Preserve the Jev broad-only test separately. For the residual two-stratum population compare each model's weighted parameter and runtime shares among its own eligible set and estimate their paired gap difference. Also report shared-scope estimates, positive agreement and adverse per-paper choices. No model sees the other model's scores. No testing of interim labels.",
+  "completion": "Target all 1571 pairs. Collect first 240 named and first 600 other IDs by within-stratum random rank as a budget fallback. If full Qwen coverage fails, use only the complete fixed core for its estimates. Do not select by scores or replace missing IDs."
+}
