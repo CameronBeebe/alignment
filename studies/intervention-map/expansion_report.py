@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 from expansion_results import load_tables, OUT, WITHDRAWN, labels
 from expansion_review import blind, BATCH
+from expansion_sensitivity import analyze
 from alignment_word_review import stage
 
 
@@ -48,7 +49,18 @@ def bar(name, a):
     )
 
 
-def render(d, j, m, q):
+def render(d, j, m, q, checks=None):
+    extra = ""
+    if checks:
+        broad = checks["broad_only"]["lower_judgment_per_paper"]
+        lo, hi = broad["ci95"]
+        extra = (
+            f"<p>Applying that same rule to the broader wording group alone leaves "
+            f"{broad['updates_only']} updates only versus {broad['runtime_only']} runtime only. "
+            f"That is {100*broad['signed_mean']:.2f} extra update papers per 100 matches "
+            f"(95% interval {100*lo:.2f} to {100*hi:.2f}). "
+            "This exploratory check changes the labeling rule used for the preselected test.</p>"
+        )
     a, b, c, h = d["jev"], d["qwen"], d["matched"], d["primary_holdout"]
     e = c["eligibility"]
     delta = c["paired_difference"]
@@ -137,7 +149,7 @@ details{{padding:16px 0;border-top:1px solid #c8d2cc}}summary{{font-size:17px;fo
 {same}
 <p>Among papers included by both, positive agreement was {w['positive_agreement']:.1%} for updates ({w['both_yes']} joint yes decisions) and {r['positive_agreement']:.1%} for runtime ({r['both_yes']} joint yes decisions). This is twice the shared yes count divided by all yes votes. These unweighted agreement rates cannot measure accuracy.</p>
 <p><strong>Why pair the readings?</strong> The estimated standard error for the difference between judges’ gaps was {pp(eff['paired_se'])} points. With the same number of ratings on disjoint random samples, the projected standard error is {pp(eff['disjoint_se'])} points. This comparison uses the observed within-group covariance. Agreement can reflect shared errors.</p>
-<p><strong>Adverse check.</strong> Take whichever judge contributes less evidence for parameter updates on each paper. The estimated excess is {pp(worst['net_per_word_match'])} update papers per 100 word matches (95% interval {interval(worst['ci95'])}). This interval {adverse}. The denominator includes excluded papers, unlike the main comparison.</p></details>
+<p><strong>Adverse check.</strong> Take whichever judge contributes less evidence for parameter updates on each paper. The estimated excess is {pp(worst['net_per_word_match'])} update papers per 100 word matches (95% interval {interval(worst['ci95'])}). This interval {adverse}. The denominator includes excluded papers, unlike the main comparison.</p>{extra}</details>
 <details><summary>How much do the definitions matter?</summary><p>The weighted ratio of model updates to runtime focus was {ratio(a)} for Jev and {ratio(b)} for Qwen. Parentheses show 95% sampling intervals. A broader Jev rule counting any substantive use gives {sensitivity['ratio']:.2f} ({sensitivity['ci95'][0]:.2f}–{sensitivity['ci95'][1]:.2f}).</p>
 <p>Excluding {len(WITHDRAWN)} known withdrawals gives gaps of {pp(d['without_known_withdrawals']['jev']['gap'])} points for Jev and {pp(d['without_known_withdrawals']['qwen']['gap'])} points for Qwen. The primary sample retains these IDs using accessible previous versions.</p></details>
 <details><summary>Explore the {count:,} papers and compare labels</summary><nav><input id="query" type="search" aria-label="Search title or arXiv ID" placeholder="Search title or arXiv ID"><select id="filter" aria-label="Filter by agreement"><option>All papers</option><option>Different eligibility</option><option>Different focus, both eligible</option><option>Either flags runtime</option><option>Known withdrawals</option></select></nav>
@@ -202,7 +214,13 @@ def build(d, j, m, q, out):
         ]:
             study[k + "_" + col] = study.paper_id.map(scores[col])
     study.to_csv(out / "study.csv", index=False)
-    (out / "report.html").write_text(render(d, j, m, q))
+    checks = None
+    if len(j) == len(q):
+        checks = analyze(out)
+        (out / "sensitivity.json").write_text(
+            json.dumps(checks, indent=2, allow_nan=False) + "\n"
+        )
+    (out / "report.html").write_text(render(d, j, m, q, checks))
 
 
 if __name__ == "__main__":

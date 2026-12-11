@@ -70,3 +70,23 @@ class ExpandedStudy(unittest.TestCase):
         self.assertAlmostEqual(d["p_two_sided"], 1)
         self.assertAlmostEqual(d["conditional_binomial_p"], 1)
         self.assertTrue(d["gap_ci95"][0] < 0 < d["gap_ci95"][1])
+
+    def test_sensitivity(self):
+        from expansion_sensitivity import analyze, OUT, signed_interval, reversal_check
+
+        checks = analyze()
+        self.assertEqual(checks, json.loads((OUT / "sensitivity.json").read_text()))
+        broad = checks["broad_only"]
+        lower = broad["lower_judgment_per_paper"]
+        self.assertEqual((lower["updates_only"], lower["runtime_only"]), (54, 48))
+        self.assertAlmostEqual(lower["signed_mean"], 6 / 1059)
+        self.assertTrue(lower["ci95"][0] < 0 < lower["ci95"][1])
+        self.assertEqual(broad["reversals_to_include_zero"], 8)
+        self.assertEqual(broad["observed_jev_update_only_qwen_runtime_only"], 0)
+        self.assertEqual(reversal_check(np.array([1, -1, 0]), 30), 0)
+        for flips in (7, 8):
+            signs = np.array([1] * (58 - flips) + [-1] * (25 + flips) + [0] * 976)
+            self.assertEqual(signed_interval(signs, 43010)["ci95"][0] > 0, flips == 7)
+        for gaps in checks["combined_gap_after_excluding_group"].values():
+            self.assertEqual(len(gaps["category"]), 7)
+            self.assertEqual(len(gaps["year"]), 6)

@@ -47,6 +47,14 @@ For the comparison of judges, subtract the two linearized residuals on the same 
 
 The adverse check selects the smaller of the two signed contributions per paper, allowing a different judge to prevail on each paper. It reports a signed total per 100 word matches, including exclusions. It permits disagreement on eligibility, while assuming one of the two observed contributions is acceptable. Shared omissions or a third classification outside that pair can invalidate that assumption. Positive agreement is twice the joint yes count divided by both yes counts added together. Counts and agreement rates are unweighted unless explicitly labeled.
 
+## Where does the result become uncertain?
+
+These [additional checks](results/alignment-word-expansion/sensitivity.json) were chosen after seeing the estimates. Reproduce them with `python expansion_sensitivity.py`. They do not change the preselected test.
+
+- **Changing the judge paper by paper.** Apply the lower of the two signed contributions to just the 1,059 broader matches. There are 54 update-only and 48 runtime-only contributions. The excess is 0.57 papers per 100 matches (95% sampling interval −1.28 to 2.42). This includes zero. The positive lower bound for this rule on the combined population depends on including the narrow group. The original Jev test uses one fixed judge throughout.
+- **Hypothetical errors.** Within Jev’s 141 eligible papers in the broader group, reversing eight update-only papers all the way to runtime-only would put zero inside the 95% interval for the signed total. Seven such reversals would leave zero outside. Qwen made this exact reversal on none of those 58 papers. This calculation holds the other contributions fixed. It gives no probability for shared mistakes and does not address missed eligibility.
+- **Omitting a group.** Remove each primary category and each calendar year in turn, retaining the original sampling weights on the remaining submissions. Across these 13 omissions the weighted eligible-paper gap ranges from 24.4 to 37.5 points for Jev and 64.1 to 77.7 for Qwen. These are ranges of point estimates. Some individual groups are tiny and the endpoint years are partial. This does not establish a positive gap within each group.
+
 ## Human review
 
 The [new queue](results/alignment-word-expansion/review.html) presents up to 24 papers with four questions apiece. Within each wording group we sample up to three from each of four mutually exclusive cells, in priority order.
