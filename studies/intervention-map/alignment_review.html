@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review an alignment paper · SciPhi</title>
+<style>
+*{box-sizing:border-box}body{max-width:760px;margin:auto;padding:32px 5% 72px;background:#faf9f4;color:#193336;font:16px/1.5 system-ui,sans-serif}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-top:4px solid #15645b;padding:12px 0;font-size:13px;font-weight:600;letter-spacing:.04em}
+progress{width:100%;height:7px;accent-color:#15645b}h1{font:normal clamp(27px,4.5vw,39px)/1.16 Georgia,serif;letter-spacing:-.02em}
+a{color:#006456;text-underline-offset:3px}details{margin:18px 0;font-size:15px}summary{cursor:pointer}section{background:#e8f0e9;padding:16px 20px;margin:20px 0}h2{font-size:17px;margin:0}
+button{color:#134943;border:1px solid #7d9e94;border-radius:5px;padding:12px 10px;background:#fffefa;font:inherit;cursor:pointer}
+#options{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}button:hover,button[aria-pressed=true]{color:white;background:#075e54}button:disabled{opacity:.42;cursor:default}
+footer,#status,small{font-size:13px;color:#405d5a}footer{margin-top:24px;border-top:1px solid #bacbc3;padding-top:16px}footer p{max-width:380px;margin:0}
+@media(max-width:550px){#options{grid-template-columns:1fr}#options button{padding:9px}section{padding:14px}}
+</style>
+<main><header><span>SCIPHI &nbsp; / &nbsp; PAPER REVIEW</span><span id="counter"></span></header>
+<progress id="progress" value="0" max="48" aria-label="Answers saved"></progress>
+<div id="card"><h1 id="title"></h1><a id="pdf" target="_blank" rel="noopener"></a>
+<details id="context"><summary>Read abstract</summary><p id="abstract"></p></details>
+<section><h2 id="name"></h2><p id="question"></p><div id="options"></div></section></div>
+<p id="status" role="status"></p><nav><button id="prev">← Back</button><button id="next">Skip →</button></nav>
+<footer><p>Answers stay in this browser. Export them to keep a copy. Model scores are hidden. You can stop after any paper.</p><button id="download">Export answers</button></footer></main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),items=data.items,key='sciphi-offline-'+data.batch;
+let answers={},saved=true;
+try{answers=JSON.parse(localStorage.getItem(key)||'{}')}catch{saved=false}
+let pos=items.findIndex(i=>!answers[i.id]);if(pos<0)pos=items.length;
+function draw(){
+ const it=items[pos],n=Object.keys(answers).length;
+ $('progress').max=items.length;
+ $('counter').textContent=it?'Paper '+(1+Math.floor(pos/4))+' of '+items.length/4+' · Question '+(1+pos%4)+'/4':'End of queue';
+ $('progress').value=n;$('prev').disabled=pos===0;$('next').disabled=!it;$('card').hidden=!it;
+ $('status').textContent=n+' of '+items.length+' answered. '+(saved?'Saved on this device.':'Browser storage unavailable. Export before closing.');
+ if(!it)return;
+ $('title').textContent=it.claim.text;$('name').textContent=it.claim.short;$('question').textContent=it.q;
+ if($('pdf').href!==it.url)$('context').open=false;
+ $('pdf').href=it.url;$('pdf').textContent=it.source;$('abstract').textContent=it.ctx;
+ $('options').replaceChildren();
+ ['Strong no','Somewhat no','Unsure','Somewhat yes','Strong yes'].forEach((label,i)=>{
+   const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(answers[it.id]?.answer===i-2));
+   b.onclick=()=>{answers[it.id]={kind:'relevance',via:'offline',batch:data.batch,item:{id:it.id,page:it.page,claim:it.claim.id,layer:it.layer},answer:i-2,ts:new Date().toISOString()};
+    try{localStorage.setItem(key,JSON.stringify(answers));saved=true}catch{saved=false}pos++;draw()};
+   $('options').append(b);
+ });
+}
+$('prev').onclick=()=>{pos--;draw()};$('next').onclick=()=>{pos++;draw()};
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(Object.values(answers).map(x=>JSON.stringify(x)+'\n'),{type:'application/x-ndjson'}));a.download=data.batch+'-answers.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+draw();
+</script></html>

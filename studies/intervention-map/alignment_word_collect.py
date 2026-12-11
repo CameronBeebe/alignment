@@ -50,9 +50,13 @@ CURRENT = {
 }
 
 
-def score(row, sources, cache, expected=None, questions=CURRENT):
+def score(row, sources, cache, expected=None, questions=CURRENT, *, offline=False):
     name = local_name(row.paper_id)
     meta = json.loads((sources / (name + ".json")).read_text())
+    if meta.get("error"):
+        raise ValueError(meta["error"])
+    if meta["paper_id"] != row.paper_id:
+        raise ValueError(f"{row.paper_id}: incorrect source ID")
     text = (sources / (name + ".txt")).read_bytes()
     if digest(text) != meta.get("text_sha256"):
         raise ValueError(f"{row.paper_id}: text digest mismatch")
@@ -70,8 +74,17 @@ def score(row, sources, cache, expected=None, questions=CURRENT):
     request_hash = digest(
         json.dumps(query, sort_keys=True, ensure_ascii=False).encode()
     )
-    rate((row.paper_id, row.title, "paper", content, "jev"), cache, questions)
+    if not offline:
+        rate((row.paper_id, row.title, "paper", content, "jev"), cache, questions)
     result = json.loads((cache / f"{name}.jev.paper.{request_hash}.json").read_text())
+    if (
+        result["paper_id"] != row.paper_id
+        or result["model"] != query["model"]
+        or result["request_sha256"] != request_hash
+        or result["content_sha256"] != meta["text_sha256"]
+        or not query["questions"].keys() <= result["scores"].keys()
+    ):
+        raise ValueError(f"{row.paper_id}: mismatched or incomplete Jev record")
     return {
         "paper_id": row.paper_id,
         "versioned_pdf_url": version_url,
@@ -86,7 +99,7 @@ def score(row, sources, cache, expected=None, questions=CURRENT):
             )
         },
         **{k: result[k] for k in ("request_sha256", "model", "long_context")},
-        **result["usage"],
+        **(result["usage"] or {}),
         **result["scores"],
     }
 
@@ -107,9 +120,26 @@ def collect(work, draw=DRAW, pilot=False, workers=4):
             r.paper_id: (r.pdf_sha256, r.text_sha256)
             for r in pd.read_csv(SCORES).itertuples()
         }
-    jobs = []
+    jobs, rows, failures = [], [], []
+
+    def finish(pid, job):
+        try:
+            rows.append(job.result())
+        except Exception as exc:
+            failures.append((pid, str(exc)[:240]))
+            print(*failures[-1], flush=True)
+            if str(exc).startswith(("HTTP 401", "HTTP 402", "HTTP 403")):
+                raise SystemExit("TypeSafe access failed. Completed scores are cached.")
+        if (len(rows) + len(failures)) % 10 == 0:
+            print(
+                f"{len(rows)}/{len(df)} scores verified, {len(failures)} failures",
+                flush=True,
+            )
+
     with ThreadPoolExecutor(workers) as pool:
         for i, row in enumerate(df.itertuples()):
+            if len(jobs) >= workers:
+                finish(*jobs.pop(0))
             retrieve(sources, rows=df.iloc[i : i + 1])
             jobs.append(
                 (
@@ -119,14 +149,8 @@ def collect(work, draw=DRAW, pilot=False, workers=4):
                     ),
                 )
             )
-    rows, failures = [], []
     for pid, job in jobs:
-        try:
-            rows.append(job.result())
-        except Exception as exc:
-            failures.append((pid, str(exc)[:240]))
-    for failure in failures:
-        print(*failure, flush=True)
+        finish(pid, job)
     if failures:
         raise SystemExit(f"{len(rows)}/{len(df)} complete; successful calls are cached")
     tmp = output.with_suffix(".tmp")

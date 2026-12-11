@@ -1,0 +1,13 @@
+{
+  "draw_script": "alignment_word_audit.py",
+  "source_tree": "d6201615c193439b512a3503335e42f98048a17d",
+  "SALT": "alignment-word-confirmatory-v1:",
+  "PER_STRATUM": 256,
+  "frame_sizes": {
+    "named_phrase": 4133,
+    "other_variant": 43298
+  },
+  "pilot_overlap": 3,
+  "draw_sha256": "bf96c5f83c500f6fc8b2b68c2e4dc381ac570b205b275f87cc448ad55c1e0a45",
+  "questions_sha256": "aa2f3b087a69be695caa8cab42aa19d62db076d9efae70bbe6385aacb7e5148a"
+}

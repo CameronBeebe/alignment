@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -14,13 +15,20 @@ from fulltext_sources import digest, local_name
 from semantic_map import MODEL, REV, ROOT
 
 WINDOW = 384
+PILOT_OUT = ROOT / "results/alignment_word_chunks.npz"
 
 
-def embed(work):
-    df = pd.read_csv(DRAW)
+def embed(work, draw=DRAW, output=PILOT_OUT, threads=4):
+    if draw.resolve() != DRAW.resolve() and output.resolve() == PILOT_OUT.resolve():
+        raise ValueError("Use a separate --output for a new draw")
+    if output.suffix != ".npz":
+        raise ValueError("Embedding output must have an .npz extension")
+    df = pd.read_csv(draw)
+    if df.empty or df.paper_id.nunique() != len(df):
+        raise ValueError("Expected unique paper IDs")
     tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REV)
     encoder = AutoModel.from_pretrained(MODEL, revision=REV).eval()
-    torch.set_num_threads(4)
+    torch.set_num_threads(threads)
     prefix = tokenizer.encode("passage: ", add_special_tokens=False)
     sources = work / "texts"
     cache = work / "vectors"
@@ -32,7 +40,8 @@ def embed(work):
             continue
         raw = path.read_bytes()
         checksum = digest(raw)
-        if checksum != json.loads(path.with_suffix(".json").read_text())["text_sha256"]:
+        meta = json.loads(path.with_suffix(".json").read_text())
+        if meta["paper_id"] != pid or checksum != meta["text_sha256"]:
             raise ValueError(f"{pid}: text fingerprint mismatch")
         saved = cache / f"{REV}-{WINDOW}-{checksum}.npz"
         if not saved.exists():
@@ -54,11 +63,21 @@ def embed(work):
                     mask = batch.attention_mask.unsqueeze(-1)
                     pooled = (hidden * mask).sum(1) / mask.sum(1)
                     matrix.append(torch.nn.functional.normalize(pooled, dim=1).numpy())
-            np.savez(
-                saved, vectors=np.vstack(matrix), lengths=[len(w) for w in windows]
-            )
+            with tempfile.NamedTemporaryFile(dir=cache, delete=False) as temp:
+                np.savez(
+                    temp, vectors=np.vstack(matrix), lengths=[len(w) for w in windows]
+                )
+            Path(temp.name).replace(saved)
         with np.load(saved) as arr:
             n = len(arr["vectors"])
+            sizes = arr["lengths"]
+            if (
+                not n
+                or len(sizes) != n
+                or not np.all(sizes[:-1] == WINDOW)
+                or not 0 < sizes[-1] <= WINDOW
+            ):
+                raise ValueError(f"{pid}: invalid passage coverage")
             ids.extend([pid] * n)
             hashes.extend([checksum] * n)
             starts.extend(range(0, n * WINDOW, WINDOW))
@@ -70,8 +89,9 @@ def embed(work):
     matrix = np.vstack(vectors)
     if not np.allclose(np.linalg.norm(matrix, axis=1), 1, atol=1e-4):
         raise ValueError("Invalid embedding norms")
+    temporary = output.with_suffix(".tmp.npz")
     np.savez_compressed(
-        ROOT / "results/alignment_word_chunks.npz",
+        temporary,
         vectors=matrix,
         paper_id=ids,
         text_sha256=hashes,
@@ -81,10 +101,14 @@ def embed(work):
         revision=REV,
         window=WINDOW,
     )
+    temporary.replace(output)
     print(f"{len(df)} papers, {len(matrix)} windows, {sum(lengths)} tokens")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("work", type=Path)
-    embed(p.parse_args().work)
+    p.add_argument("--draw", type=Path, default=DRAW)
+    p.add_argument("--output", type=Path, default=PILOT_OUT)
+    args = p.parse_args()
+    embed(args.work, args.draw, args.output)
