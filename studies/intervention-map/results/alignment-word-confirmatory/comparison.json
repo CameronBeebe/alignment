@@ -1,0 +1,208 @@
+{
+  "n": 160,
+  "model": "qwen/qwen3-30b-a3b-instruct-2507",
+  "successful_call_cost_usd": 0.38996759999999997,
+  "jev": {
+    "parameter_share": 0.4564886048869567,
+    "runtime_share": 0.1535199253225979,
+    "gap": 0.3029686795643588,
+    "gap_ci95": [
+      0.06369590692883967,
+      0.542241452199878
+    ],
+    "ratio": 2.97348115515115,
+    "ratio_ci95": [
+      1.1071482135835393,
+      7.985913784226939
+    ],
+    "contrast_p_two_sided": {
+      "1": 0.01884743504193696,
+      "2": 0.3900790076346444,
+      "3": 0.9858720281118267
+    },
+    "log_variance_by_stratum": [
+      0.017054946586540998,
+      0.23217910307977546
+    ],
+    "other_variant_variance_fraction": 0.9315705594425209,
+    "eligible": 54,
+    "parameters": 27,
+    "runtime": 8,
+    "by_stratum": {
+      "named_phrase": [
+        13,
+        13,
+        17,
+        3,
+        2
+      ],
+      "other_variant": [
+        93,
+        8,
+        8,
+        3,
+        0
+      ]
+    }
+  },
+  "qwen": {
+    "parameter_share": 0.7702692024075588,
+    "runtime_share": 0.1447856616140378,
+    "gap": 0.6254835407935211,
+    "gap_ci95": [
+      0.4706505866247076,
+      0.7803164949623346
+    ],
+    "ratio": 5.3200654941986105,
+    "ratio_ci95": [
+      2.770602973023694,
+      10.215500791033282
+    ],
+    "contrast_p_two_sided": {
+      "1": 2.522510530895392e-09,
+      "2": 0.00016411684602100015,
+      "3": 0.03662432826411161
+    },
+    "log_variance_by_stratum": [
+      0.004621057735552416,
+      0.10396998229886113
+    ],
+    "other_variant_variance_fraction": 0.9574453128537311,
+    "eligible": 91,
+    "parameters": 70,
+    "runtime": 13,
+    "by_stratum": {
+      "named_phrase": [
+        5,
+        6,
+        31,
+        4,
+        2
+      ],
+      "other_variant": [
+        64,
+        7,
+        34,
+        4,
+        3
+      ]
+    }
+  },
+  "qwen_on_jev_scope": {
+    "parameter_share": 0.6929601493548041,
+    "runtime_share": 0.12451232858056908,
+    "gap": 0.5684478207742351,
+    "gap_ci95": [
+      0.34059691342576076,
+      0.7962987281227094
+    ],
+    "ratio": 5.56539386303747,
+    "ratio_ci95": [
+      2.087525168498805,
+      14.837478042484673
+    ],
+    "contrast_p_two_sided": {
+      "1": 0.00013697278223682793,
+      "2": 0.012950167350202954,
+      "3": 0.14487115461464353
+    },
+    "log_variance_by_stratum": [
+      0.027175828368666496,
+      0.2186782359521817
+    ],
+    "other_variant_variance_fraction": 0.8894635789579582,
+    "eligible": 54,
+    "parameters": 38,
+    "runtime": 8,
+    "by_stratum": {
+      "named_phrase": [
+        13,
+        6,
+        23,
+        4,
+        2
+      ],
+      "other_variant": [
+        93,
+        4,
+        13,
+        2,
+        0
+      ]
+    }
+  },
+  "paired_difference": {
+    "gap_change": 0.32251486122916184,
+    "ci95": [
+      0.10561541563668317,
+      0.5394143068216405
+    ]
+  },
+  "adverse_label_choice": {
+    "net_per_word_match": 0.04623596080923568,
+    "ci95": [
+      -0.013805362968603178,
+      0.10627728458707453
+    ]
+  },
+  "eligibility": {
+    "both_yes": 54,
+    "jev_only": 0,
+    "qwen_only": 37,
+    "both_no": 69,
+    "agreement": 0.76875,
+    "positive_agreement": 0.7448275862068966
+  },
+  "all_ratings": {
+    "behavior_alignment": {
+      "both_yes": 59,
+      "jev_only": 3,
+      "qwen_only": 32,
+      "both_no": 66,
+      "agreement": 0.78125,
+      "positive_agreement": 0.7712418300653595
+    },
+    "authors_claim_alignment": {
+      "both_yes": 59,
+      "jev_only": 1,
+      "qwen_only": 32,
+      "both_no": 68,
+      "agreement": 0.79375,
+      "positive_agreement": 0.7814569536423841
+    },
+    "parameter_focus": {
+      "both_yes": 76,
+      "jev_only": 3,
+      "qwen_only": 48,
+      "both_no": 33,
+      "agreement": 0.68125,
+      "positive_agreement": 0.7487684729064039
+    },
+    "runtime_focus": {
+      "both_yes": 9,
+      "jev_only": 9,
+      "qwen_only": 6,
+      "both_no": 136,
+      "agreement": 0.90625,
+      "positive_agreement": 0.5454545454545454
+    }
+  },
+  "common_scope": {
+    "parameter_focus": {
+      "both_yes": 27,
+      "jev_only": 0,
+      "qwen_only": 11,
+      "both_no": 16,
+      "agreement": 0.7962962962962963,
+      "positive_agreement": 0.8307692307692308
+    },
+    "runtime_focus": {
+      "both_yes": 6,
+      "jev_only": 2,
+      "qwen_only": 2,
+      "both_no": 44,
+      "agreement": 0.9259259259259259,
+      "positive_agreement": 0.75
+    }
+  }
+}

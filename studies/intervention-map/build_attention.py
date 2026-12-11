@@ -21,7 +21,7 @@ def render(source):
 
 def main(standalone=None):
     source = (ROOT / "ATTENTION.md").read_text()
-    word_audit = (ROOT / "ALIGNMENT-WORDS.md").read_text().split("\n## Population and draw")[0]
+    word_audit = (ROOT / "ALIGNMENT-WORDS.md").read_text().split("\n## Earlier 64-paper pilot")[0]
     word_audit = word_audit.replace("# ", "## ", 1)
     lead, *sections = source.split("\n## ")
     hypotheses, detail = sections[0], sections[1:]

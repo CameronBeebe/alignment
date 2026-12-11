@@ -199,7 +199,7 @@ def load_tables(dest):
     for k in ["paper_id", "stratum", "text_sha256"]:
         if not matched[k].equals(q[k]):
             raise ValueError("Mismatched second judge")
-    if not q.model.eq(audit.QWEN).all() or not all(q[k].dtype == bool for k in KEYS):
+    if not q.model.eq(audit.QWEN).all() or not all(q[k].dtype == bool for k in audit.RUBRIC):
         raise ValueError("Qwen instrument mismatch")
     q["N_h"] = matched.N_h
     q["n_h"] = matched["n_h"] = matched.groupby("stratum").paper_id.transform("size")

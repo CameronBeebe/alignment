@@ -1,0 +1,19 @@
+{
+  "paper_id": "arxiv:2412.00577",
+  "before_text": "eaee440955f700071356851a45ec4014d446f153483a14a24a44ca6455098c1f",
+  "after_text": "3a54bbb7f52385a221e57cba0c4ecc954e54df8017a9ba32c0834d3a8cb25ff0",
+  "original_request": "1e37771f4d605afd8169adfdcbfbb297579af3416111eba403162a98f1a46c21",
+  "original_cost": "0.004258002",
+  "before": {
+    "behavior_alignment": 0.35,
+    "authors_claim_alignment": 0.2,
+    "parameter_focus": 0.04,
+    "runtime_focus": 0.13
+  },
+  "after": {
+    "behavior_alignment": 0.33,
+    "authors_claim_alignment": 0.2,
+    "parameter_focus": 0.04,
+    "runtime_focus": 0.16
+  }
+}

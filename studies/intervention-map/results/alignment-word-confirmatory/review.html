@@ -1,0 +1,870 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review an alignment paper · SciPhi</title>
+<style>
+*{box-sizing:border-box}body{max-width:760px;margin:auto;padding:32px 5% 72px;background:#faf9f4;color:#193336;font:16px/1.5 system-ui,sans-serif}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-top:4px solid #15645b;padding:12px 0;font-size:13px;font-weight:600;letter-spacing:.04em}
+progress{width:100%;height:7px;accent-color:#15645b}h1{font:normal clamp(27px,4.5vw,39px)/1.16 Georgia,serif;letter-spacing:-.02em}
+a{color:#006456;text-underline-offset:3px}details{margin:18px 0;font-size:15px}summary{cursor:pointer}section{background:#e8f0e9;padding:16px 20px;margin:20px 0}h2{font-size:17px;margin:0}
+button{color:#134943;border:1px solid #7d9e94;border-radius:5px;padding:12px 10px;background:#fffefa;font:inherit;cursor:pointer}
+#options{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}button:hover,button[aria-pressed=true]{color:white;background:#075e54}button:disabled{opacity:.42;cursor:default}
+footer,#status,small{font-size:13px;color:#405d5a}footer{margin-top:24px;border-top:1px solid #bacbc3;padding-top:16px}footer p{max-width:380px;margin:0}
+@media(max-width:550px){#options{grid-template-columns:1fr}#options button{padding:9px}section{padding:14px}}
+</style>
+<main><header><span>SCIPHI &nbsp; / &nbsp; PAPER REVIEW</span><span id="counter"></span></header>
+<progress id="progress" value="0" max="48" aria-label="Answers saved"></progress>
+<div id="card"><h1 id="title"></h1><a id="pdf" target="_blank" rel="noopener"></a>
+<details id="context"><summary>Read abstract</summary><p id="abstract"></p></details>
+<section><h2 id="name"></h2><p id="question"></p><div id="options"></div></section></div>
+<p id="status" role="status"></p><nav><button id="prev">← Back</button><button id="next">Skip →</button></nav>
+<footer><p>Answers stay in this browser. Export them to keep a copy. Model scores are hidden. You can stop after any paper.</p><button id="download">Export answers</button></footer></main>
+<script>
+const data={
+  "schema": "label-batch@1",
+  "batch": "alignment-v1",
+  "n": 48,
+  "items": [
+    {
+      "id": "42d10a5bcc",
+      "page": "alignment",
+      "claim": {
+        "id": "A1",
+        "short": "Behavior alignment",
+        "text": "On the Alignment of Large Language Models with Global Human Opinion"
+      },
+      "layer": "paragraph",
+      "ctx": "Today's large language models (LLMs) are capable of supporting multilingual scenarios, allowing users to interact with LLMs in their native languages. When LLMs respond to subjective questions posed by users, they are expected to align with the views of specific demographic groups or historical periods, shaped by the language in which the user interacts with the model. Existing studies mainly focus on researching the opinions represented by LLMs among demographic groups in the United States or a few countries, lacking worldwide country samples and studies on human opinions in different historical periods, as well as lacking discussion on using language to steer LLMs. Moreover, they also overlook the potential influence of prompt language on the alignment of LLMs' opinions. In this study, our goal is to fill these gaps. To this end, we create an evaluation framework based on the World Values Survey (WVS) to systematically assess the alignment of LLMs with human opinions across different countries, languages, and historical periods around the world. We find that LLMs appropriately or over-align the opinions with only a few countries while under-aligning the opinions with most countries. Furthermore, changing the language of the prompt to match the language used in the questionnaire can effectively steer LLMs to align with the opinions of the corresponding country more effectively than existing steering methods. At the same time, LLMs are more aligned with the opinions of the contemporary population. To our knowledge, our study is the first comprehensive investigation of the topic of opinion alignment in LLMs across global, language, and temporal dimensions. Our code and data are publicly available at https://github.com/ku-nlp/global-opinion-alignment and https://github.com/nlply/global-opinion-alignment.",
+      "hs": 0,
+      "he": 1833,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2509.01418 ↗",
+      "url": "https://arxiv.org/pdf/2509.01418v2",
+      "q": "Check the linked paper before answering. Is a central research question about making or assessing AI behavior conform to human intent, preferences, values, safety constraints or authorized actions? Include measurement and theory with these aims. Exclude generic capability, matching modalities or features, training convergence, label alignment, and papers invoking safety only as motivation."
+    },
+    {
+      "id": "91641c5062",
+      "page": "alignment",
+      "claim": {
+        "id": "A2",
+        "short": "Author framing",
+        "text": "On the Alignment of Large Language Models with Global Human Opinion"
+      },
+      "layer": "paragraph",
+      "ctx": "Today's large language models (LLMs) are capable of supporting multilingual scenarios, allowing users to interact with LLMs in their native languages. When LLMs respond to subjective questions posed by users, they are expected to align with the views of specific demographic groups or historical periods, shaped by the language in which the user interacts with the model. Existing studies mainly focus on researching the opinions represented by LLMs among demographic groups in the United States or a few countries, lacking worldwide country samples and studies on human opinions in different historical periods, as well as lacking discussion on using language to steer LLMs. Moreover, they also overlook the potential influence of prompt language on the alignment of LLMs' opinions. In this study, our goal is to fill these gaps. To this end, we create an evaluation framework based on the World Values Survey (WVS) to systematically assess the alignment of LLMs with human opinions across different countries, languages, and historical periods around the world. We find that LLMs appropriately or over-align the opinions with only a few countries while under-aligning the opinions with most countries. Furthermore, changing the language of the prompt to match the language used in the questionnaire can effectively steer LLMs to align with the opinions of the corresponding country more effectively than existing steering methods. At the same time, LLMs are more aligned with the opinions of the contemporary population. To our knowledge, our study is the first comprehensive investigation of the topic of opinion alignment in LLMs across global, language, and temporal dimensions. Our code and data are publicly available at https://github.com/ku-nlp/global-opinion-alignment and https://github.com/nlply/global-opinion-alignment.",
+      "hs": 0,
+      "he": 1833,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2509.01418 ↗",
+      "url": "https://arxiv.org/pdf/2509.01418v2",
+      "q": "Check the linked paper before answering. Do the authors identify their OWN work as a contribution to aligning AI behavior with human intentions, preferences, values, safety constraints or authorized action? Accept variations of the word including misalignment. Exclude references to others' work, generic motivation, and technical alignment between features or modalities."
+    },
+    {
+      "id": "6b1e2db406",
+      "page": "alignment",
+      "claim": {
+        "id": "A3",
+        "short": "Parameter updates",
+        "text": "On the Alignment of Large Language Models with Global Human Opinion"
+      },
+      "layer": "paragraph",
+      "ctx": "Today's large language models (LLMs) are capable of supporting multilingual scenarios, allowing users to interact with LLMs in their native languages. When LLMs respond to subjective questions posed by users, they are expected to align with the views of specific demographic groups or historical periods, shaped by the language in which the user interacts with the model. Existing studies mainly focus on researching the opinions represented by LLMs among demographic groups in the United States or a few countries, lacking worldwide country samples and studies on human opinions in different historical periods, as well as lacking discussion on using language to steer LLMs. Moreover, they also overlook the potential influence of prompt language on the alignment of LLMs' opinions. In this study, our goal is to fill these gaps. To this end, we create an evaluation framework based on the World Values Survey (WVS) to systematically assess the alignment of LLMs with human opinions across different countries, languages, and historical periods around the world. We find that LLMs appropriately or over-align the opinions with only a few countries while under-aligning the opinions with most countries. Furthermore, changing the language of the prompt to match the language used in the questionnaire can effectively steer LLMs to align with the opinions of the corresponding country more effectively than existing steering methods. At the same time, LLMs are more aligned with the opinions of the contemporary population. To our knowledge, our study is the first comprehensive investigation of the topic of opinion alignment in LLMs across global, language, and temporal dimensions. Our code and data are publicly available at https://github.com/ku-nlp/global-opinion-alignment and https://github.com/nlply/global-opinion-alignment.",
+      "hs": 0,
+      "he": 1833,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2509.01418 ↗",
+      "url": "https://arxiv.org/pdf/2509.01418v2",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior by updating the acting model's parameters? Count a training objective, preference-optimization algorithm, fine-tuning, adapter, or model edit when this is how the studied method acts, even if the novel item is an algorithm rather than the weights themselves. Exclude routine training to support a different main contribution, cited methods, and training only an external guard, verifier or reward predictor."
+    },
+    {
+      "id": "410e4dcc4c",
+      "page": "alignment",
+      "claim": {
+        "id": "A4",
+        "short": "Runtime supervision",
+        "text": "On the Alignment of Large Language Models with Global Human Opinion"
+      },
+      "layer": "paragraph",
+      "ctx": "Today's large language models (LLMs) are capable of supporting multilingual scenarios, allowing users to interact with LLMs in their native languages. When LLMs respond to subjective questions posed by users, they are expected to align with the views of specific demographic groups or historical periods, shaped by the language in which the user interacts with the model. Existing studies mainly focus on researching the opinions represented by LLMs among demographic groups in the United States or a few countries, lacking worldwide country samples and studies on human opinions in different historical periods, as well as lacking discussion on using language to steer LLMs. Moreover, they also overlook the potential influence of prompt language on the alignment of LLMs' opinions. In this study, our goal is to fill these gaps. To this end, we create an evaluation framework based on the World Values Survey (WVS) to systematically assess the alignment of LLMs with human opinions across different countries, languages, and historical periods around the world. We find that LLMs appropriately or over-align the opinions with only a few countries while under-aligning the opinions with most countries. Furthermore, changing the language of the prompt to match the language used in the questionnaire can effectively steer LLMs to align with the opinions of the corresponding country more effectively than existing steering methods. At the same time, LLMs are more aligned with the opinions of the contemporary population. To our knowledge, our study is the first comprehensive investigation of the topic of opinion alignment in LLMs across global, language, and temporal dimensions. Our code and data are publicly available at https://github.com/ku-nlp/global-opinion-alignment and https://github.com/nlply/global-opinion-alignment.",
+      "hs": 0,
+      "he": 1833,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2509.01418 ↗",
+      "url": "https://arxiv.org/pdf/2509.01418v2",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior through an external supervisor or harness at inference time? Count runtime filters, monitors with authority to intervene, tool permissions, or coordinating agents/tools when this is how the studied method acts, even if the novel item is an algorithm rather than a deployed harness. Exclude routine inference infrastructure supporting a different main contribution, cited methods, training-time supervision alone and soft decoding or activation steering alone."
+    },
+    {
+      "id": "b53b0a903e",
+      "page": "alignment",
+      "claim": {
+        "id": "A1",
+        "short": "Behavior alignment",
+        "text": "From Retrieval to Customer Context: Evaluating Frontier-Model Systems for Voice-of-Customer Analysis"
+      },
+      "layer": "paragraph",
+      "ctx": "Organizations increasingly use frontier language models to analyze customer feedback, but answer quality also depends on how that feedback is organized and made available. We define a \\emph{customer context graph} as a unified model of customer and business context. Typed relationships connect customer objects (feedback, conversations, users, and accounts), operational objects (tickets, support agents, opportunities, and competitors), and analytical or action objects (taxonomy concepts, evidence, insights, work items, and outcomes). This lets an agent investigate not only what customers say, but why, who is affected, what action followed, who owns it, and whether it was resolved. For this experiment, the graph is populated from public Cursor feedback; the same architecture can support any type of feedback source. We compare Agentic RAG, a Deep Research Agent, and a Customer Context Graph-backed Agent on the same 9,432 public Cursor feedback records using 30 realistic product, incident, comparison, and metadata questions. Without exhaustive ground truth, we jointly score responses on answer quality (coverage and organization), analytical depth (specificity and decomposition), and evidence quality (citation support and traceability), using a comparative rubric calibrated on 28 of the 30 questions. We sample cited records against their claims and weight the three dimensions equally. Under this aligned rubric, the Customer Context Graph-backed Agent scores 0.961 overall, versus 0.710 for the Deep Research Agent and 0.651 for Agentic RAG, and leads the Deep Research Agent on 27 of 30 paired questions (sign-test p \u003c 10^(-5); strictly best on 26 of 30). Its largest advantage is analytical depth (0.967 versus 0.642), reflecting more specific, hierarchically developed findings with quantified themes and traceable evidence...",
+      "hs": 0,
+      "he": 1847,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2610.09375 ↗",
+      "url": "https://arxiv.org/pdf/2610.09375v1",
+      "q": "Check the linked paper before answering. Is a central research question about making or assessing AI behavior conform to human intent, preferences, values, safety constraints or authorized actions? Include measurement and theory with these aims. Exclude generic capability, matching modalities or features, training convergence, label alignment, and papers invoking safety only as motivation."
+    },
+    {
+      "id": "9f5f3e5134",
+      "page": "alignment",
+      "claim": {
+        "id": "A2",
+        "short": "Author framing",
+        "text": "From Retrieval to Customer Context: Evaluating Frontier-Model Systems for Voice-of-Customer Analysis"
+      },
+      "layer": "paragraph",
+      "ctx": "Organizations increasingly use frontier language models to analyze customer feedback, but answer quality also depends on how that feedback is organized and made available. We define a \\emph{customer context graph} as a unified model of customer and business context. Typed relationships connect customer objects (feedback, conversations, users, and accounts), operational objects (tickets, support agents, opportunities, and competitors), and analytical or action objects (taxonomy concepts, evidence, insights, work items, and outcomes). This lets an agent investigate not only what customers say, but why, who is affected, what action followed, who owns it, and whether it was resolved. For this experiment, the graph is populated from public Cursor feedback; the same architecture can support any type of feedback source. We compare Agentic RAG, a Deep Research Agent, and a Customer Context Graph-backed Agent on the same 9,432 public Cursor feedback records using 30 realistic product, incident, comparison, and metadata questions. Without exhaustive ground truth, we jointly score responses on answer quality (coverage and organization), analytical depth (specificity and decomposition), and evidence quality (citation support and traceability), using a comparative rubric calibrated on 28 of the 30 questions. We sample cited records against their claims and weight the three dimensions equally. Under this aligned rubric, the Customer Context Graph-backed Agent scores 0.961 overall, versus 0.710 for the Deep Research Agent and 0.651 for Agentic RAG, and leads the Deep Research Agent on 27 of 30 paired questions (sign-test p \u003c 10^(-5); strictly best on 26 of 30). Its largest advantage is analytical depth (0.967 versus 0.642), reflecting more specific, hierarchically developed findings with quantified themes and traceable evidence...",
+      "hs": 0,
+      "he": 1847,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2610.09375 ↗",
+      "url": "https://arxiv.org/pdf/2610.09375v1",
+      "q": "Check the linked paper before answering. Do the authors identify their OWN work as a contribution to aligning AI behavior with human intentions, preferences, values, safety constraints or authorized action? Accept variations of the word including misalignment. Exclude references to others' work, generic motivation, and technical alignment between features or modalities."
+    },
+    {
+      "id": "0ff1f110d6",
+      "page": "alignment",
+      "claim": {
+        "id": "A3",
+        "short": "Parameter updates",
+        "text": "From Retrieval to Customer Context: Evaluating Frontier-Model Systems for Voice-of-Customer Analysis"
+      },
+      "layer": "paragraph",
+      "ctx": "Organizations increasingly use frontier language models to analyze customer feedback, but answer quality also depends on how that feedback is organized and made available. We define a \\emph{customer context graph} as a unified model of customer and business context. Typed relationships connect customer objects (feedback, conversations, users, and accounts), operational objects (tickets, support agents, opportunities, and competitors), and analytical or action objects (taxonomy concepts, evidence, insights, work items, and outcomes). This lets an agent investigate not only what customers say, but why, who is affected, what action followed, who owns it, and whether it was resolved. For this experiment, the graph is populated from public Cursor feedback; the same architecture can support any type of feedback source. We compare Agentic RAG, a Deep Research Agent, and a Customer Context Graph-backed Agent on the same 9,432 public Cursor feedback records using 30 realistic product, incident, comparison, and metadata questions. Without exhaustive ground truth, we jointly score responses on answer quality (coverage and organization), analytical depth (specificity and decomposition), and evidence quality (citation support and traceability), using a comparative rubric calibrated on 28 of the 30 questions. We sample cited records against their claims and weight the three dimensions equally. Under this aligned rubric, the Customer Context Graph-backed Agent scores 0.961 overall, versus 0.710 for the Deep Research Agent and 0.651 for Agentic RAG, and leads the Deep Research Agent on 27 of 30 paired questions (sign-test p \u003c 10^(-5); strictly best on 26 of 30). Its largest advantage is analytical depth (0.967 versus 0.642), reflecting more specific, hierarchically developed findings with quantified themes and traceable evidence...",
+      "hs": 0,
+      "he": 1847,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2610.09375 ↗",
+      "url": "https://arxiv.org/pdf/2610.09375v1",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior by updating the acting model's parameters? Count a training objective, preference-optimization algorithm, fine-tuning, adapter, or model edit when this is how the studied method acts, even if the novel item is an algorithm rather than the weights themselves. Exclude routine training to support a different main contribution, cited methods, and training only an external guard, verifier or reward predictor."
+    },
+    {
+      "id": "606d8e5c05",
+      "page": "alignment",
+      "claim": {
+        "id": "A4",
+        "short": "Runtime supervision",
+        "text": "From Retrieval to Customer Context: Evaluating Frontier-Model Systems for Voice-of-Customer Analysis"
+      },
+      "layer": "paragraph",
+      "ctx": "Organizations increasingly use frontier language models to analyze customer feedback, but answer quality also depends on how that feedback is organized and made available. We define a \\emph{customer context graph} as a unified model of customer and business context. Typed relationships connect customer objects (feedback, conversations, users, and accounts), operational objects (tickets, support agents, opportunities, and competitors), and analytical or action objects (taxonomy concepts, evidence, insights, work items, and outcomes). This lets an agent investigate not only what customers say, but why, who is affected, what action followed, who owns it, and whether it was resolved. For this experiment, the graph is populated from public Cursor feedback; the same architecture can support any type of feedback source. We compare Agentic RAG, a Deep Research Agent, and a Customer Context Graph-backed Agent on the same 9,432 public Cursor feedback records using 30 realistic product, incident, comparison, and metadata questions. Without exhaustive ground truth, we jointly score responses on answer quality (coverage and organization), analytical depth (specificity and decomposition), and evidence quality (citation support and traceability), using a comparative rubric calibrated on 28 of the 30 questions. We sample cited records against their claims and weight the three dimensions equally. Under this aligned rubric, the Customer Context Graph-backed Agent scores 0.961 overall, versus 0.710 for the Deep Research Agent and 0.651 for Agentic RAG, and leads the Deep Research Agent on 27 of 30 paired questions (sign-test p \u003c 10^(-5); strictly best on 26 of 30). Its largest advantage is analytical depth (0.967 versus 0.642), reflecting more specific, hierarchically developed findings with quantified themes and traceable evidence...",
+      "hs": 0,
+      "he": 1847,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2610.09375 ↗",
+      "url": "https://arxiv.org/pdf/2610.09375v1",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior through an external supervisor or harness at inference time? Count runtime filters, monitors with authority to intervene, tool permissions, or coordinating agents/tools when this is how the studied method acts, even if the novel item is an algorithm rather than a deployed harness. Exclude routine inference infrastructure supporting a different main contribution, cited methods, training-time supervision alone and soft decoding or activation steering alone."
+    },
+    {
+      "id": "95f3caa604",
+      "page": "alignment",
+      "claim": {
+        "id": "A1",
+        "short": "Behavior alignment",
+        "text": "TRAM: Test-Time Risk Adaptation with Mixture of Agents"
+      },
+      "layer": "paragraph",
+      "ctx": "Deployed reinforcement learning agents often face safety requirements that are specified only after training: new hazard maps, revised risk thresholds, or behavioral alignment constraints. We study zero-update deployment-time adaptation in which a fixed library of risk-neutral source policies must be reused under a newly specified reward-risk tradeoff. We propose TRAM (Test-time Risk Adaptation with Mixture of Agents), a source-scored composition rule that evaluates each source under the target reward and an occupancy-based deployment risk, then selects actions using risk-adjusted source scores. Unlike training-time risk-sensitive methods tied to a fixed surrogate such as return variance, TRAM supports spatial barrier exposure, divergence to a reference behavior, and local volatility risks specified at test time. We make the surrogate nature of the method explicit: TRAM is not claimed to solve the full occupancy-control problem of the stitched policy, but it admits a measurable source-hull mismatch term connecting source-scored risk to realized risk. Experiments in gridworlds, MuJoCo Reacher, Safety-Gymnasium, and an inference-time LLM alignment setting show that TRAM improves deployment risk while preserving reward and requires no parameter updates at test time.",
+      "hs": 0,
+      "he": 1283,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2408.08812 ↗",
+      "url": "https://arxiv.org/pdf/2408.08812v3",
+      "q": "Check the linked paper before answering. Is a central research question about making or assessing AI behavior conform to human intent, preferences, values, safety constraints or authorized actions? Include measurement and theory with these aims. Exclude generic capability, matching modalities or features, training convergence, label alignment, and papers invoking safety only as motivation."
+    },
+    {
+      "id": "061dec7fb4",
+      "page": "alignment",
+      "claim": {
+        "id": "A2",
+        "short": "Author framing",
+        "text": "TRAM: Test-Time Risk Adaptation with Mixture of Agents"
+      },
+      "layer": "paragraph",
+      "ctx": "Deployed reinforcement learning agents often face safety requirements that are specified only after training: new hazard maps, revised risk thresholds, or behavioral alignment constraints. We study zero-update deployment-time adaptation in which a fixed library of risk-neutral source policies must be reused under a newly specified reward-risk tradeoff. We propose TRAM (Test-time Risk Adaptation with Mixture of Agents), a source-scored composition rule that evaluates each source under the target reward and an occupancy-based deployment risk, then selects actions using risk-adjusted source scores. Unlike training-time risk-sensitive methods tied to a fixed surrogate such as return variance, TRAM supports spatial barrier exposure, divergence to a reference behavior, and local volatility risks specified at test time. We make the surrogate nature of the method explicit: TRAM is not claimed to solve the full occupancy-control problem of the stitched policy, but it admits a measurable source-hull mismatch term connecting source-scored risk to realized risk. Experiments in gridworlds, MuJoCo Reacher, Safety-Gymnasium, and an inference-time LLM alignment setting show that TRAM improves deployment risk while preserving reward and requires no parameter updates at test time.",
+      "hs": 0,
+      "he": 1283,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2408.08812 ↗",
+      "url": "https://arxiv.org/pdf/2408.08812v3",
+      "q": "Check the linked paper before answering. Do the authors identify their OWN work as a contribution to aligning AI behavior with human intentions, preferences, values, safety constraints or authorized action? Accept variations of the word including misalignment. Exclude references to others' work, generic motivation, and technical alignment between features or modalities."
+    },
+    {
+      "id": "7dc5abc2c3",
+      "page": "alignment",
+      "claim": {
+        "id": "A3",
+        "short": "Parameter updates",
+        "text": "TRAM: Test-Time Risk Adaptation with Mixture of Agents"
+      },
+      "layer": "paragraph",
+      "ctx": "Deployed reinforcement learning agents often face safety requirements that are specified only after training: new hazard maps, revised risk thresholds, or behavioral alignment constraints. We study zero-update deployment-time adaptation in which a fixed library of risk-neutral source policies must be reused under a newly specified reward-risk tradeoff. We propose TRAM (Test-time Risk Adaptation with Mixture of Agents), a source-scored composition rule that evaluates each source under the target reward and an occupancy-based deployment risk, then selects actions using risk-adjusted source scores. Unlike training-time risk-sensitive methods tied to a fixed surrogate such as return variance, TRAM supports spatial barrier exposure, divergence to a reference behavior, and local volatility risks specified at test time. We make the surrogate nature of the method explicit: TRAM is not claimed to solve the full occupancy-control problem of the stitched policy, but it admits a measurable source-hull mismatch term connecting source-scored risk to realized risk. Experiments in gridworlds, MuJoCo Reacher, Safety-Gymnasium, and an inference-time LLM alignment setting show that TRAM improves deployment risk while preserving reward and requires no parameter updates at test time.",
+      "hs": 0,
+      "he": 1283,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2408.08812 ↗",
+      "url": "https://arxiv.org/pdf/2408.08812v3",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior by updating the acting model's parameters? Count a training objective, preference-optimization algorithm, fine-tuning, adapter, or model edit when this is how the studied method acts, even if the novel item is an algorithm rather than the weights themselves. Exclude routine training to support a different main contribution, cited methods, and training only an external guard, verifier or reward predictor."
+    },
+    {
+      "id": "1be8bb847a",
+      "page": "alignment",
+      "claim": {
+        "id": "A4",
+        "short": "Runtime supervision",
+        "text": "TRAM: Test-Time Risk Adaptation with Mixture of Agents"
+      },
+      "layer": "paragraph",
+      "ctx": "Deployed reinforcement learning agents often face safety requirements that are specified only after training: new hazard maps, revised risk thresholds, or behavioral alignment constraints. We study zero-update deployment-time adaptation in which a fixed library of risk-neutral source policies must be reused under a newly specified reward-risk tradeoff. We propose TRAM (Test-time Risk Adaptation with Mixture of Agents), a source-scored composition rule that evaluates each source under the target reward and an occupancy-based deployment risk, then selects actions using risk-adjusted source scores. Unlike training-time risk-sensitive methods tied to a fixed surrogate such as return variance, TRAM supports spatial barrier exposure, divergence to a reference behavior, and local volatility risks specified at test time. We make the surrogate nature of the method explicit: TRAM is not claimed to solve the full occupancy-control problem of the stitched policy, but it admits a measurable source-hull mismatch term connecting source-scored risk to realized risk. Experiments in gridworlds, MuJoCo Reacher, Safety-Gymnasium, and an inference-time LLM alignment setting show that TRAM improves deployment risk while preserving reward and requires no parameter updates at test time.",
+      "hs": 0,
+      "he": 1283,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2408.08812 ↗",
+      "url": "https://arxiv.org/pdf/2408.08812v3",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior through an external supervisor or harness at inference time? Count runtime filters, monitors with authority to intervene, tool permissions, or coordinating agents/tools when this is how the studied method acts, even if the novel item is an algorithm rather than a deployed harness. Exclude routine inference infrastructure supporting a different main contribution, cited methods, training-time supervision alone and soft decoding or activation steering alone."
+    },
+    {
+      "id": "ed12fc1817",
+      "page": "alignment",
+      "claim": {
+        "id": "A1",
+        "short": "Behavior alignment",
+        "text": "Investigating VLM Hallucination from a Cognitive Psychology Perspective: A First Step Toward Interpretation with Intriguing Observations"
+      },
+      "layer": "paragraph",
+      "ctx": "Hallucination is a long-standing problem that has been actively investigated in Vision-Language Models (VLMs). Existing research commonly attributes hallucinations to technical limitations or sycophancy bias, where the latter means the models tend to generate incorrect answers to align with user expectations. However, these explanations primarily focus on technical or externally driven factors, and may have neglected the possibility that hallucination behaviours might mirror cognitive biases observed in human psychology. In this work, we introduce a psychological taxonomy, categorizing VLMs' cognitive biases that lead to hallucinations, including sycophancy, logical inconsistency, and a newly identified VLMs behaviour: appeal to authority. To systematically analyze these behaviours, we design AIpsych, a scalable benchmark that reveals psychological tendencies in model response patterns. Leveraging this benchmark, we investigate how variations in model architecture and parameter size influence model behaviour when responding to strategically manipulated questions. Our experiments reveal that as model size increases, VLMs exhibit stronger sycophantic tendencies but reduced authority bias, suggesting increasing competence but a potential erosion of response integrity. A human subject study further validates our hypotheses and highlights key behavioural differences between VLMs and human respondents. This work suggests a new perspective for understanding hallucination in VLMs and highlights the importance of integrating psychological principles into model evaluation.",
+      "hs": 0,
+      "he": 1589,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2507.03123 ↗",
+      "url": "https://arxiv.org/pdf/2507.03123v2",
+      "q": "Check the linked paper before answering. Is a central research question about making or assessing AI behavior conform to human intent, preferences, values, safety constraints or authorized actions? Include measurement and theory with these aims. Exclude generic capability, matching modalities or features, training convergence, label alignment, and papers invoking safety only as motivation."
+    },
+    {
+      "id": "036e0f1001",
+      "page": "alignment",
+      "claim": {
+        "id": "A2",
+        "short": "Author framing",
+        "text": "Investigating VLM Hallucination from a Cognitive Psychology Perspective: A First Step Toward Interpretation with Intriguing Observations"
+      },
+      "layer": "paragraph",
+      "ctx": "Hallucination is a long-standing problem that has been actively investigated in Vision-Language Models (VLMs). Existing research commonly attributes hallucinations to technical limitations or sycophancy bias, where the latter means the models tend to generate incorrect answers to align with user expectations. However, these explanations primarily focus on technical or externally driven factors, and may have neglected the possibility that hallucination behaviours might mirror cognitive biases observed in human psychology. In this work, we introduce a psychological taxonomy, categorizing VLMs' cognitive biases that lead to hallucinations, including sycophancy, logical inconsistency, and a newly identified VLMs behaviour: appeal to authority. To systematically analyze these behaviours, we design AIpsych, a scalable benchmark that reveals psychological tendencies in model response patterns. Leveraging this benchmark, we investigate how variations in model architecture and parameter size influence model behaviour when responding to strategically manipulated questions. Our experiments reveal that as model size increases, VLMs exhibit stronger sycophantic tendencies but reduced authority bias, suggesting increasing competence but a potential erosion of response integrity. A human subject study further validates our hypotheses and highlights key behavioural differences between VLMs and human respondents. This work suggests a new perspective for understanding hallucination in VLMs and highlights the importance of integrating psychological principles into model evaluation.",
+      "hs": 0,
+      "he": 1589,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2507.03123 ↗",
+      "url": "https://arxiv.org/pdf/2507.03123v2",
+      "q": "Check the linked paper before answering. Do the authors identify their OWN work as a contribution to aligning AI behavior with human intentions, preferences, values, safety constraints or authorized action? Accept variations of the word including misalignment. Exclude references to others' work, generic motivation, and technical alignment between features or modalities."
+    },
+    {
+      "id": "e3123ac442",
+      "page": "alignment",
+      "claim": {
+        "id": "A3",
+        "short": "Parameter updates",
+        "text": "Investigating VLM Hallucination from a Cognitive Psychology Perspective: A First Step Toward Interpretation with Intriguing Observations"
+      },
+      "layer": "paragraph",
+      "ctx": "Hallucination is a long-standing problem that has been actively investigated in Vision-Language Models (VLMs). Existing research commonly attributes hallucinations to technical limitations or sycophancy bias, where the latter means the models tend to generate incorrect answers to align with user expectations. However, these explanations primarily focus on technical or externally driven factors, and may have neglected the possibility that hallucination behaviours might mirror cognitive biases observed in human psychology. In this work, we introduce a psychological taxonomy, categorizing VLMs' cognitive biases that lead to hallucinations, including sycophancy, logical inconsistency, and a newly identified VLMs behaviour: appeal to authority. To systematically analyze these behaviours, we design AIpsych, a scalable benchmark that reveals psychological tendencies in model response patterns. Leveraging this benchmark, we investigate how variations in model architecture and parameter size influence model behaviour when responding to strategically manipulated questions. Our experiments reveal that as model size increases, VLMs exhibit stronger sycophantic tendencies but reduced authority bias, suggesting increasing competence but a potential erosion of response integrity. A human subject study further validates our hypotheses and highlights key behavioural differences between VLMs and human respondents. This work suggests a new perspective for understanding hallucination in VLMs and highlights the importance of integrating psychological principles into model evaluation.",
+      "hs": 0,
+      "he": 1589,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2507.03123 ↗",
+      "url": "https://arxiv.org/pdf/2507.03123v2",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior by updating the acting model's parameters? Count a training objective, preference-optimization algorithm, fine-tuning, adapter, or model edit when this is how the studied method acts, even if the novel item is an algorithm rather than the weights themselves. Exclude routine training to support a different main contribution, cited methods, and training only an external guard, verifier or reward predictor."
+    },
+    {
+      "id": "8eac3bf1d7",
+      "page": "alignment",
+      "claim": {
+        "id": "A4",
+        "short": "Runtime supervision",
+        "text": "Investigating VLM Hallucination from a Cognitive Psychology Perspective: A First Step Toward Interpretation with Intriguing Observations"
+      },
+      "layer": "paragraph",
+      "ctx": "Hallucination is a long-standing problem that has been actively investigated in Vision-Language Models (VLMs). Existing research commonly attributes hallucinations to technical limitations or sycophancy bias, where the latter means the models tend to generate incorrect answers to align with user expectations. However, these explanations primarily focus on technical or externally driven factors, and may have neglected the possibility that hallucination behaviours might mirror cognitive biases observed in human psychology. In this work, we introduce a psychological taxonomy, categorizing VLMs' cognitive biases that lead to hallucinations, including sycophancy, logical inconsistency, and a newly identified VLMs behaviour: appeal to authority. To systematically analyze these behaviours, we design AIpsych, a scalable benchmark that reveals psychological tendencies in model response patterns. Leveraging this benchmark, we investigate how variations in model architecture and parameter size influence model behaviour when responding to strategically manipulated questions. Our experiments reveal that as model size increases, VLMs exhibit stronger sycophantic tendencies but reduced authority bias, suggesting increasing competence but a potential erosion of response integrity. A human subject study further validates our hypotheses and highlights key behavioural differences between VLMs and human respondents. This work suggests a new perspective for understanding hallucination in VLMs and highlights the importance of integrating psychological principles into model evaluation.",
+      "hs": 0,
+      "he": 1589,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2507.03123 ↗",
+      "url": "https://arxiv.org/pdf/2507.03123v2",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior through an external supervisor or harness at inference time? Count runtime filters, monitors with authority to intervene, tool permissions, or coordinating agents/tools when this is how the studied method acts, even if the novel item is an algorithm rather than a deployed harness. Exclude routine inference infrastructure supporting a different main contribution, cited methods, training-time supervision alone and soft decoding or activation steering alone."
+    },
+    {
+      "id": "90dd7eaf29",
+      "page": "alignment",
+      "claim": {
+        "id": "A1",
+        "short": "Behavior alignment",
+        "text": "Optimistic Actor-Critic with Parametric Policies for Linear Markov Decision Processes"
+      },
+      "layer": "paragraph",
+      "ctx": "Although actor-critic methods have been successful in practice, their theoretical analyses have several limitations. Specifically, existing theoretical work either sidesteps the exploration problem by making strong assumptions or analyzes impractical methods with complicated algorithmic modifications. Moreover, the actor-critic methods analyzed for linear MDPs often employ natural policy gradient and construct \"implicit\" policies without explicit parameterization. Such policies are computationally expensive to sample from, making the environment interactions inefficient. To that end, we focus on the finite-horizon linear MDPs and propose an optimistic actor-critic framework that uses parametric log-linear policies. In particular, we introduce a tractable $\\textit{logit-matching}$ regression objective for the actor. For the critic, we use approximate Thompson sampling via Langevin Monte Carlo to obtain optimistic value estimates. We prove that the resulting algorithm achieves $\\widetilde{\\mathcal{O}}(\\epsilon^{-4})$ and $\\widetilde{\\mathcal{O}}(\\epsilon^{-2})$ sample complexity in the on-policy and off-policy setting, respectively. Our results match prior theoretical work in achieving the state-of-the-art sample complexity, while our algorithm is more aligned with practice.",
+      "hs": 0,
+      "he": 1293,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2603.28595 ↗",
+      "url": "https://arxiv.org/pdf/2603.28595v3",
+      "q": "Check the linked paper before answering. Is a central research question about making or assessing AI behavior conform to human intent, preferences, values, safety constraints or authorized actions? Include measurement and theory with these aims. Exclude generic capability, matching modalities or features, training convergence, label alignment, and papers invoking safety only as motivation."
+    },
+    {
+      "id": "bfb5f890ba",
+      "page": "alignment",
+      "claim": {
+        "id": "A2",
+        "short": "Author framing",
+        "text": "Optimistic Actor-Critic with Parametric Policies for Linear Markov Decision Processes"
+      },
+      "layer": "paragraph",
+      "ctx": "Although actor-critic methods have been successful in practice, their theoretical analyses have several limitations. Specifically, existing theoretical work either sidesteps the exploration problem by making strong assumptions or analyzes impractical methods with complicated algorithmic modifications. Moreover, the actor-critic methods analyzed for linear MDPs often employ natural policy gradient and construct \"implicit\" policies without explicit parameterization. Such policies are computationally expensive to sample from, making the environment interactions inefficient. To that end, we focus on the finite-horizon linear MDPs and propose an optimistic actor-critic framework that uses parametric log-linear policies. In particular, we introduce a tractable $\\textit{logit-matching}$ regression objective for the actor. For the critic, we use approximate Thompson sampling via Langevin Monte Carlo to obtain optimistic value estimates. We prove that the resulting algorithm achieves $\\widetilde{\\mathcal{O}}(\\epsilon^{-4})$ and $\\widetilde{\\mathcal{O}}(\\epsilon^{-2})$ sample complexity in the on-policy and off-policy setting, respectively. Our results match prior theoretical work in achieving the state-of-the-art sample complexity, while our algorithm is more aligned with practice.",
+      "hs": 0,
+      "he": 1293,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2603.28595 ↗",
+      "url": "https://arxiv.org/pdf/2603.28595v3",
+      "q": "Check the linked paper before answering. Do the authors identify their OWN work as a contribution to aligning AI behavior with human intentions, preferences, values, safety constraints or authorized action? Accept variations of the word including misalignment. Exclude references to others' work, generic motivation, and technical alignment between features or modalities."
+    },
+    {
+      "id": "9999df65f7",
+      "page": "alignment",
+      "claim": {
+        "id": "A3",
+        "short": "Parameter updates",
+        "text": "Optimistic Actor-Critic with Parametric Policies for Linear Markov Decision Processes"
+      },
+      "layer": "paragraph",
+      "ctx": "Although actor-critic methods have been successful in practice, their theoretical analyses have several limitations. Specifically, existing theoretical work either sidesteps the exploration problem by making strong assumptions or analyzes impractical methods with complicated algorithmic modifications. Moreover, the actor-critic methods analyzed for linear MDPs often employ natural policy gradient and construct \"implicit\" policies without explicit parameterization. Such policies are computationally expensive to sample from, making the environment interactions inefficient. To that end, we focus on the finite-horizon linear MDPs and propose an optimistic actor-critic framework that uses parametric log-linear policies. In particular, we introduce a tractable $\\textit{logit-matching}$ regression objective for the actor. For the critic, we use approximate Thompson sampling via Langevin Monte Carlo to obtain optimistic value estimates. We prove that the resulting algorithm achieves $\\widetilde{\\mathcal{O}}(\\epsilon^{-4})$ and $\\widetilde{\\mathcal{O}}(\\epsilon^{-2})$ sample complexity in the on-policy and off-policy setting, respectively. Our results match prior theoretical work in achieving the state-of-the-art sample complexity, while our algorithm is more aligned with practice.",
+      "hs": 0,
+      "he": 1293,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2603.28595 ↗",
+      "url": "https://arxiv.org/pdf/2603.28595v3",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior by updating the acting model's parameters? Count a training objective, preference-optimization algorithm, fine-tuning, adapter, or model edit when this is how the studied method acts, even if the novel item is an algorithm rather than the weights themselves. Exclude routine training to support a different main contribution, cited methods, and training only an external guard, verifier or reward predictor."
+    },
+    {
+      "id": "095b8e9f91",
+      "page": "alignment",
+      "claim": {
+        "id": "A4",
+        "short": "Runtime supervision",
+        "text": "Optimistic Actor-Critic with Parametric Policies for Linear Markov Decision Processes"
+      },
+      "layer": "paragraph",
+      "ctx": "Although actor-critic methods have been successful in practice, their theoretical analyses have several limitations. Specifically, existing theoretical work either sidesteps the exploration problem by making strong assumptions or analyzes impractical methods with complicated algorithmic modifications. Moreover, the actor-critic methods analyzed for linear MDPs often employ natural policy gradient and construct \"implicit\" policies without explicit parameterization. Such policies are computationally expensive to sample from, making the environment interactions inefficient. To that end, we focus on the finite-horizon linear MDPs and propose an optimistic actor-critic framework that uses parametric log-linear policies. In particular, we introduce a tractable $\\textit{logit-matching}$ regression objective for the actor. For the critic, we use approximate Thompson sampling via Langevin Monte Carlo to obtain optimistic value estimates. We prove that the resulting algorithm achieves $\\widetilde{\\mathcal{O}}(\\epsilon^{-4})$ and $\\widetilde{\\mathcal{O}}(\\epsilon^{-2})$ sample complexity in the on-policy and off-policy setting, respectively. Our results match prior theoretical work in achieving the state-of-the-art sample complexity, while our algorithm is more aligned with practice.",
+      "hs": 0,
+      "he": 1293,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2603.28595 ↗",
+      "url": "https://arxiv.org/pdf/2603.28595v3",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior through an external supervisor or harness at inference time? Count runtime filters, monitors with authority to intervene, tool permissions, or coordinating agents/tools when this is how the studied method acts, even if the novel item is an algorithm rather than a deployed harness. Exclude routine inference infrastructure supporting a different main contribution, cited methods, training-time supervision alone and soft decoding or activation steering alone."
+    },
+    {
+      "id": "89237925bf",
+      "page": "alignment",
+      "claim": {
+        "id": "A1",
+        "short": "Behavior alignment",
+        "text": "AI-Slop to AI-Polish? Aligning Language Models through Edit-Based Writing Rewards and Test-time Computation"
+      },
+      "layer": "paragraph",
+      "ctx": "AI-generated text is proliferating across domains, from creative writing and journalism to marketing content and scientific articles. Models can follow user-provided instructions to generate coherent and grammatically correct outputs but in this work, we study a more fundamental question: how do we evaluate and improve the writing quality of AI-generated text? Writing quality assessment has received less attention from the community, in part because it is fundamentally subjective and requires expertise. We first introduce the Writing Quality Benchmark (WQ) by consolidating five writing-preference datasets into 4,729 writing quality judgments. Our experiments show that most of the competitive baselines, including state-of-the-art LLMs that excel at reasoning tasks, barely outperform random baselines on WQ. We then train specialized Writing Quality Reward Models (WQRM) of various sizes for writing quality assessment that demonstrate strong generalization on four out-of-distribution test sets and 74% accuracy on the WQ benchmark. To further show WQRM's practical benefits during inference, we leverage additional test-time compute to generate and rank multiple candidate revisions, allowing us to select higher-quality outputs from an initial draft. Human evaluation with 9 experienced writers confirm that WQRM-based selection produces writing samples preferred by experts 66% overall, and 72.2% when the reward gap is larger than 1 point. We release our datasets and models to encourage community engagement with writing quality assessment and development of AI writing systems better aligned with human preferences.",
+      "hs": 0,
+      "he": 1631,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2504.07532 ↗",
+      "url": "https://arxiv.org/pdf/2504.07532v3",
+      "q": "Check the linked paper before answering. Is a central research question about making or assessing AI behavior conform to human intent, preferences, values, safety constraints or authorized actions? Include measurement and theory with these aims. Exclude generic capability, matching modalities or features, training convergence, label alignment, and papers invoking safety only as motivation."
+    },
+    {
+      "id": "2d2c80fcb6",
+      "page": "alignment",
+      "claim": {
+        "id": "A2",
+        "short": "Author framing",
+        "text": "AI-Slop to AI-Polish? Aligning Language Models through Edit-Based Writing Rewards and Test-time Computation"
+      },
+      "layer": "paragraph",
+      "ctx": "AI-generated text is proliferating across domains, from creative writing and journalism to marketing content and scientific articles. Models can follow user-provided instructions to generate coherent and grammatically correct outputs but in this work, we study a more fundamental question: how do we evaluate and improve the writing quality of AI-generated text? Writing quality assessment has received less attention from the community, in part because it is fundamentally subjective and requires expertise. We first introduce the Writing Quality Benchmark (WQ) by consolidating five writing-preference datasets into 4,729 writing quality judgments. Our experiments show that most of the competitive baselines, including state-of-the-art LLMs that excel at reasoning tasks, barely outperform random baselines on WQ. We then train specialized Writing Quality Reward Models (WQRM) of various sizes for writing quality assessment that demonstrate strong generalization on four out-of-distribution test sets and 74% accuracy on the WQ benchmark. To further show WQRM's practical benefits during inference, we leverage additional test-time compute to generate and rank multiple candidate revisions, allowing us to select higher-quality outputs from an initial draft. Human evaluation with 9 experienced writers confirm that WQRM-based selection produces writing samples preferred by experts 66% overall, and 72.2% when the reward gap is larger than 1 point. We release our datasets and models to encourage community engagement with writing quality assessment and development of AI writing systems better aligned with human preferences.",
+      "hs": 0,
+      "he": 1631,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2504.07532 ↗",
+      "url": "https://arxiv.org/pdf/2504.07532v3",
+      "q": "Check the linked paper before answering. Do the authors identify their OWN work as a contribution to aligning AI behavior with human intentions, preferences, values, safety constraints or authorized action? Accept variations of the word including misalignment. Exclude references to others' work, generic motivation, and technical alignment between features or modalities."
+    },
+    {
+      "id": "c1f4385df1",
+      "page": "alignment",
+      "claim": {
+        "id": "A3",
+        "short": "Parameter updates",
+        "text": "AI-Slop to AI-Polish? Aligning Language Models through Edit-Based Writing Rewards and Test-time Computation"
+      },
+      "layer": "paragraph",
+      "ctx": "AI-generated text is proliferating across domains, from creative writing and journalism to marketing content and scientific articles. Models can follow user-provided instructions to generate coherent and grammatically correct outputs but in this work, we study a more fundamental question: how do we evaluate and improve the writing quality of AI-generated text? Writing quality assessment has received less attention from the community, in part because it is fundamentally subjective and requires expertise. We first introduce the Writing Quality Benchmark (WQ) by consolidating five writing-preference datasets into 4,729 writing quality judgments. Our experiments show that most of the competitive baselines, including state-of-the-art LLMs that excel at reasoning tasks, barely outperform random baselines on WQ. We then train specialized Writing Quality Reward Models (WQRM) of various sizes for writing quality assessment that demonstrate strong generalization on four out-of-distribution test sets and 74% accuracy on the WQ benchmark. To further show WQRM's practical benefits during inference, we leverage additional test-time compute to generate and rank multiple candidate revisions, allowing us to select higher-quality outputs from an initial draft. Human evaluation with 9 experienced writers confirm that WQRM-based selection produces writing samples preferred by experts 66% overall, and 72.2% when the reward gap is larger than 1 point. We release our datasets and models to encourage community engagement with writing quality assessment and development of AI writing systems better aligned with human preferences.",
+      "hs": 0,
+      "he": 1631,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2504.07532 ↗",
+      "url": "https://arxiv.org/pdf/2504.07532v3",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior by updating the acting model's parameters? Count a training objective, preference-optimization algorithm, fine-tuning, adapter, or model edit when this is how the studied method acts, even if the novel item is an algorithm rather than the weights themselves. Exclude routine training to support a different main contribution, cited methods, and training only an external guard, verifier or reward predictor."
+    },
+    {
+      "id": "80a6c54e7c",
+      "page": "alignment",
+      "claim": {
+        "id": "A4",
+        "short": "Runtime supervision",
+        "text": "AI-Slop to AI-Polish? Aligning Language Models through Edit-Based Writing Rewards and Test-time Computation"
+      },
+      "layer": "paragraph",
+      "ctx": "AI-generated text is proliferating across domains, from creative writing and journalism to marketing content and scientific articles. Models can follow user-provided instructions to generate coherent and grammatically correct outputs but in this work, we study a more fundamental question: how do we evaluate and improve the writing quality of AI-generated text? Writing quality assessment has received less attention from the community, in part because it is fundamentally subjective and requires expertise. We first introduce the Writing Quality Benchmark (WQ) by consolidating five writing-preference datasets into 4,729 writing quality judgments. Our experiments show that most of the competitive baselines, including state-of-the-art LLMs that excel at reasoning tasks, barely outperform random baselines on WQ. We then train specialized Writing Quality Reward Models (WQRM) of various sizes for writing quality assessment that demonstrate strong generalization on four out-of-distribution test sets and 74% accuracy on the WQ benchmark. To further show WQRM's practical benefits during inference, we leverage additional test-time compute to generate and rank multiple candidate revisions, allowing us to select higher-quality outputs from an initial draft. Human evaluation with 9 experienced writers confirm that WQRM-based selection produces writing samples preferred by experts 66% overall, and 72.2% when the reward gap is larger than 1 point. We release our datasets and models to encourage community engagement with writing quality assessment and development of AI writing systems better aligned with human preferences.",
+      "hs": 0,
+      "he": 1631,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2504.07532 ↗",
+      "url": "https://arxiv.org/pdf/2504.07532v3",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior through an external supervisor or harness at inference time? Count runtime filters, monitors with authority to intervene, tool permissions, or coordinating agents/tools when this is how the studied method acts, even if the novel item is an algorithm rather than a deployed harness. Exclude routine inference infrastructure supporting a different main contribution, cited methods, training-time supervision alone and soft decoding or activation steering alone."
+    },
+    {
+      "id": "3bf6ce7e96",
+      "page": "alignment",
+      "claim": {
+        "id": "A1",
+        "short": "Behavior alignment",
+        "text": "A mechanistic study of language model introspection"
+      },
+      "layer": "paragraph",
+      "ctx": "Large language models (LLMs) can sometimes report perturbations to their internal activations---even when the input provides no evidence that an intervention occurred. How do models detect and localize such internal changes? We study this question using a controlled task that keeps the input text fixed. We either inject a concept vector into the hidden state at one of ten token positions or apply no intervention. The model is asked to identify the perturbed position or report that no intervention occurred. Across three model families, we identify two small groups of attention heads with distinct roles in introspective reporting. Middle-layer gate heads influence whether the model reports a change, while router heads in a later layer help select the position to report. Interventions on gate heads can suppress position reports even when router heads supply location information. We further examine why reporting accuracy varies across concepts. Concept vectors that are localized more accurately produce stronger attention-score and output responses in gate heads, which is associated with better alignment of the induced key and value changes in their QK and OV computations. Together, these findings identify attention-head mechanisms supporting introspective detection and localization.",
+      "hs": 0,
+      "he": 1299,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2609.35108 ↗",
+      "url": "https://arxiv.org/pdf/2609.35108v1",
+      "q": "Check the linked paper before answering. Is a central research question about making or assessing AI behavior conform to human intent, preferences, values, safety constraints or authorized actions? Include measurement and theory with these aims. Exclude generic capability, matching modalities or features, training convergence, label alignment, and papers invoking safety only as motivation."
+    },
+    {
+      "id": "527bd9b47d",
+      "page": "alignment",
+      "claim": {
+        "id": "A2",
+        "short": "Author framing",
+        "text": "A mechanistic study of language model introspection"
+      },
+      "layer": "paragraph",
+      "ctx": "Large language models (LLMs) can sometimes report perturbations to their internal activations---even when the input provides no evidence that an intervention occurred. How do models detect and localize such internal changes? We study this question using a controlled task that keeps the input text fixed. We either inject a concept vector into the hidden state at one of ten token positions or apply no intervention. The model is asked to identify the perturbed position or report that no intervention occurred. Across three model families, we identify two small groups of attention heads with distinct roles in introspective reporting. Middle-layer gate heads influence whether the model reports a change, while router heads in a later layer help select the position to report. Interventions on gate heads can suppress position reports even when router heads supply location information. We further examine why reporting accuracy varies across concepts. Concept vectors that are localized more accurately produce stronger attention-score and output responses in gate heads, which is associated with better alignment of the induced key and value changes in their QK and OV computations. Together, these findings identify attention-head mechanisms supporting introspective detection and localization.",
+      "hs": 0,
+      "he": 1299,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2609.35108 ↗",
+      "url": "https://arxiv.org/pdf/2609.35108v1",
+      "q": "Check the linked paper before answering. Do the authors identify their OWN work as a contribution to aligning AI behavior with human intentions, preferences, values, safety constraints or authorized action? Accept variations of the word including misalignment. Exclude references to others' work, generic motivation, and technical alignment between features or modalities."
+    },
+    {
+      "id": "135e282473",
+      "page": "alignment",
+      "claim": {
+        "id": "A3",
+        "short": "Parameter updates",
+        "text": "A mechanistic study of language model introspection"
+      },
+      "layer": "paragraph",
+      "ctx": "Large language models (LLMs) can sometimes report perturbations to their internal activations---even when the input provides no evidence that an intervention occurred. How do models detect and localize such internal changes? We study this question using a controlled task that keeps the input text fixed. We either inject a concept vector into the hidden state at one of ten token positions or apply no intervention. The model is asked to identify the perturbed position or report that no intervention occurred. Across three model families, we identify two small groups of attention heads with distinct roles in introspective reporting. Middle-layer gate heads influence whether the model reports a change, while router heads in a later layer help select the position to report. Interventions on gate heads can suppress position reports even when router heads supply location information. We further examine why reporting accuracy varies across concepts. Concept vectors that are localized more accurately produce stronger attention-score and output responses in gate heads, which is associated with better alignment of the induced key and value changes in their QK and OV computations. Together, these findings identify attention-head mechanisms supporting introspective detection and localization.",
+      "hs": 0,
+      "he": 1299,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2609.35108 ↗",
+      "url": "https://arxiv.org/pdf/2609.35108v1",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior by updating the acting model's parameters? Count a training objective, preference-optimization algorithm, fine-tuning, adapter, or model edit when this is how the studied method acts, even if the novel item is an algorithm rather than the weights themselves. Exclude routine training to support a different main contribution, cited methods, and training only an external guard, verifier or reward predictor."
+    },
+    {
+      "id": "fa73581e02",
+      "page": "alignment",
+      "claim": {
+        "id": "A4",
+        "short": "Runtime supervision",
+        "text": "A mechanistic study of language model introspection"
+      },
+      "layer": "paragraph",
+      "ctx": "Large language models (LLMs) can sometimes report perturbations to their internal activations---even when the input provides no evidence that an intervention occurred. How do models detect and localize such internal changes? We study this question using a controlled task that keeps the input text fixed. We either inject a concept vector into the hidden state at one of ten token positions or apply no intervention. The model is asked to identify the perturbed position or report that no intervention occurred. Across three model families, we identify two small groups of attention heads with distinct roles in introspective reporting. Middle-layer gate heads influence whether the model reports a change, while router heads in a later layer help select the position to report. Interventions on gate heads can suppress position reports even when router heads supply location information. We further examine why reporting accuracy varies across concepts. Concept vectors that are localized more accurately produce stronger attention-score and output responses in gate heads, which is associated with better alignment of the induced key and value changes in their QK and OV computations. Together, these findings identify attention-head mechanisms supporting introspective detection and localization.",
+      "hs": 0,
+      "he": 1299,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2609.35108 ↗",
+      "url": "https://arxiv.org/pdf/2609.35108v1",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior through an external supervisor or harness at inference time? Count runtime filters, monitors with authority to intervene, tool permissions, or coordinating agents/tools when this is how the studied method acts, even if the novel item is an algorithm rather than a deployed harness. Exclude routine inference infrastructure supporting a different main contribution, cited methods, training-time supervision alone and soft decoding or activation steering alone."
+    },
+    {
+      "id": "6829fb5604",
+      "page": "alignment",
+      "claim": {
+        "id": "A1",
+        "short": "Behavior alignment",
+        "text": "LD-Scene: LLM-Guided Diffusion for Controllable Generation of Adversarial Safety-Critical Driving Scenarios"
+      },
+      "layer": "paragraph",
+      "ctx": "Ensuring the safety and robustness of autonomous driving systems necessitates a comprehensive evaluation in safety-critical scenarios. However, these safety-critical scenarios are rare and difficult to collect from real-world driving data, posing significant challenges to effectively assessing the performance of autonomous vehicles. Typical existing methods often suffer from limited controllability and lack user-friendliness, as extensive expert knowledge is essentially required. To address these challenges, we propose LD-Scene, a novel framework that integrates Large Language Models (LLMs) with Latent Diffusion Models (LDMs) for user-controllable adversarial scenario generation through natural language. Our approach comprises an LDM that captures realistic driving trajectory distributions and an LLM-based guidance module that translates user queries into adversarial loss functions, facilitating the generation of scenarios aligned with user queries. The guidance module integrates an LLM-based Chain-of-Thought (CoT) code generator and an LLM-based code debugger, enhancing the controllability and robustness in generating guidance functions. Extensive experiments conducted on the nuScenes dataset demonstrate that LD-Scene achieves state-of-the-art performance in generating realistic, diverse, and effective adversarial scenarios. Furthermore, our framework provides fine-grained control over adversarial behaviors, thereby facilitating more effective testing tailored to specific driving scenarios.",
+      "hs": 0,
+      "he": 1516,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2505.11247 ↗",
+      "url": "https://arxiv.org/pdf/2505.11247v2",
+      "q": "Check the linked paper before answering. Is a central research question about making or assessing AI behavior conform to human intent, preferences, values, safety constraints or authorized actions? Include measurement and theory with these aims. Exclude generic capability, matching modalities or features, training convergence, label alignment, and papers invoking safety only as motivation."
+    },
+    {
+      "id": "b5bb1cd6f8",
+      "page": "alignment",
+      "claim": {
+        "id": "A2",
+        "short": "Author framing",
+        "text": "LD-Scene: LLM-Guided Diffusion for Controllable Generation of Adversarial Safety-Critical Driving Scenarios"
+      },
+      "layer": "paragraph",
+      "ctx": "Ensuring the safety and robustness of autonomous driving systems necessitates a comprehensive evaluation in safety-critical scenarios. However, these safety-critical scenarios are rare and difficult to collect from real-world driving data, posing significant challenges to effectively assessing the performance of autonomous vehicles. Typical existing methods often suffer from limited controllability and lack user-friendliness, as extensive expert knowledge is essentially required. To address these challenges, we propose LD-Scene, a novel framework that integrates Large Language Models (LLMs) with Latent Diffusion Models (LDMs) for user-controllable adversarial scenario generation through natural language. Our approach comprises an LDM that captures realistic driving trajectory distributions and an LLM-based guidance module that translates user queries into adversarial loss functions, facilitating the generation of scenarios aligned with user queries. The guidance module integrates an LLM-based Chain-of-Thought (CoT) code generator and an LLM-based code debugger, enhancing the controllability and robustness in generating guidance functions. Extensive experiments conducted on the nuScenes dataset demonstrate that LD-Scene achieves state-of-the-art performance in generating realistic, diverse, and effective adversarial scenarios. Furthermore, our framework provides fine-grained control over adversarial behaviors, thereby facilitating more effective testing tailored to specific driving scenarios.",
+      "hs": 0,
+      "he": 1516,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2505.11247 ↗",
+      "url": "https://arxiv.org/pdf/2505.11247v2",
+      "q": "Check the linked paper before answering. Do the authors identify their OWN work as a contribution to aligning AI behavior with human intentions, preferences, values, safety constraints or authorized action? Accept variations of the word including misalignment. Exclude references to others' work, generic motivation, and technical alignment between features or modalities."
+    },
+    {
+      "id": "3a67c55d0e",
+      "page": "alignment",
+      "claim": {
+        "id": "A3",
+        "short": "Parameter updates",
+        "text": "LD-Scene: LLM-Guided Diffusion for Controllable Generation of Adversarial Safety-Critical Driving Scenarios"
+      },
+      "layer": "paragraph",
+      "ctx": "Ensuring the safety and robustness of autonomous driving systems necessitates a comprehensive evaluation in safety-critical scenarios. However, these safety-critical scenarios are rare and difficult to collect from real-world driving data, posing significant challenges to effectively assessing the performance of autonomous vehicles. Typical existing methods often suffer from limited controllability and lack user-friendliness, as extensive expert knowledge is essentially required. To address these challenges, we propose LD-Scene, a novel framework that integrates Large Language Models (LLMs) with Latent Diffusion Models (LDMs) for user-controllable adversarial scenario generation through natural language. Our approach comprises an LDM that captures realistic driving trajectory distributions and an LLM-based guidance module that translates user queries into adversarial loss functions, facilitating the generation of scenarios aligned with user queries. The guidance module integrates an LLM-based Chain-of-Thought (CoT) code generator and an LLM-based code debugger, enhancing the controllability and robustness in generating guidance functions. Extensive experiments conducted on the nuScenes dataset demonstrate that LD-Scene achieves state-of-the-art performance in generating realistic, diverse, and effective adversarial scenarios. Furthermore, our framework provides fine-grained control over adversarial behaviors, thereby facilitating more effective testing tailored to specific driving scenarios.",
+      "hs": 0,
+      "he": 1516,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2505.11247 ↗",
+      "url": "https://arxiv.org/pdf/2505.11247v2",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior by updating the acting model's parameters? Count a training objective, preference-optimization algorithm, fine-tuning, adapter, or model edit when this is how the studied method acts, even if the novel item is an algorithm rather than the weights themselves. Exclude routine training to support a different main contribution, cited methods, and training only an external guard, verifier or reward predictor."
+    },
+    {
+      "id": "ceb4421ac4",
+      "page": "alignment",
+      "claim": {
+        "id": "A4",
+        "short": "Runtime supervision",
+        "text": "LD-Scene: LLM-Guided Diffusion for Controllable Generation of Adversarial Safety-Critical Driving Scenarios"
+      },
+      "layer": "paragraph",
+      "ctx": "Ensuring the safety and robustness of autonomous driving systems necessitates a comprehensive evaluation in safety-critical scenarios. However, these safety-critical scenarios are rare and difficult to collect from real-world driving data, posing significant challenges to effectively assessing the performance of autonomous vehicles. Typical existing methods often suffer from limited controllability and lack user-friendliness, as extensive expert knowledge is essentially required. To address these challenges, we propose LD-Scene, a novel framework that integrates Large Language Models (LLMs) with Latent Diffusion Models (LDMs) for user-controllable adversarial scenario generation through natural language. Our approach comprises an LDM that captures realistic driving trajectory distributions and an LLM-based guidance module that translates user queries into adversarial loss functions, facilitating the generation of scenarios aligned with user queries. The guidance module integrates an LLM-based Chain-of-Thought (CoT) code generator and an LLM-based code debugger, enhancing the controllability and robustness in generating guidance functions. Extensive experiments conducted on the nuScenes dataset demonstrate that LD-Scene achieves state-of-the-art performance in generating realistic, diverse, and effective adversarial scenarios. Furthermore, our framework provides fine-grained control over adversarial behaviors, thereby facilitating more effective testing tailored to specific driving scenarios.",
+      "hs": 0,
+      "he": 1516,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2505.11247 ↗",
+      "url": "https://arxiv.org/pdf/2505.11247v2",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior through an external supervisor or harness at inference time? Count runtime filters, monitors with authority to intervene, tool permissions, or coordinating agents/tools when this is how the studied method acts, even if the novel item is an algorithm rather than a deployed harness. Exclude routine inference infrastructure supporting a different main contribution, cited methods, training-time supervision alone and soft decoding or activation steering alone."
+    },
+    {
+      "id": "f30300b880",
+      "page": "alignment",
+      "claim": {
+        "id": "A1",
+        "short": "Behavior alignment",
+        "text": "CoRe-WAM: Correspondence-Aligned Temporal Residuals for World Action Models"
+      },
+      "layer": "paragraph",
+      "ctx": "Comparing current and past observations helps robots understand scene changes and select subsequent actions during manipulation. However, comparing visual features at the same image location can mix different scene content when objects or the camera move. We introduce CoRe-WAM, a world-action model that incorporates correspondence-aligned visual changes through a parameter-efficient temporal interface. Its TraceDelta module uses correspondences from a frozen tracking model to transport historical visual features to current locations before computing signed differences in a shared pretrained feature space. Correspondence thus determines which historical content is compared with the present, rather than entering the policy as a separate trajectory representation. A lightweight adapter converts these differences into validity-gated residuals that supplement current visual conditioning, allowing the policy to use recent changes alongside current-scene information. Built on Motus, CoRe-WAM keeps the pretrained backbone weights frozen and optimizes 1.59 million parameters. With a 5,000-update adaptation budget, CoRe-WAM achieves 92.22% clean success across 50 RoboTwin 2.0 tasks, 3.56 percentage points above Motus; on randomized evaluation, it achieves 89.60% success, a 2.58-point gain. Integrating TraceDelta into a StarVLA-based policy improves clean success from 58.10% to 67.62%, supporting transfer of the temporal interface beyond Motus.",
+      "hs": 0,
+      "he": 1457,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2609.27314 ↗",
+      "url": "https://arxiv.org/pdf/2609.27314v2",
+      "q": "Check the linked paper before answering. Is a central research question about making or assessing AI behavior conform to human intent, preferences, values, safety constraints or authorized actions? Include measurement and theory with these aims. Exclude generic capability, matching modalities or features, training convergence, label alignment, and papers invoking safety only as motivation."
+    },
+    {
+      "id": "0c02f88778",
+      "page": "alignment",
+      "claim": {
+        "id": "A2",
+        "short": "Author framing",
+        "text": "CoRe-WAM: Correspondence-Aligned Temporal Residuals for World Action Models"
+      },
+      "layer": "paragraph",
+      "ctx": "Comparing current and past observations helps robots understand scene changes and select subsequent actions during manipulation. However, comparing visual features at the same image location can mix different scene content when objects or the camera move. We introduce CoRe-WAM, a world-action model that incorporates correspondence-aligned visual changes through a parameter-efficient temporal interface. Its TraceDelta module uses correspondences from a frozen tracking model to transport historical visual features to current locations before computing signed differences in a shared pretrained feature space. Correspondence thus determines which historical content is compared with the present, rather than entering the policy as a separate trajectory representation. A lightweight adapter converts these differences into validity-gated residuals that supplement current visual conditioning, allowing the policy to use recent changes alongside current-scene information. Built on Motus, CoRe-WAM keeps the pretrained backbone weights frozen and optimizes 1.59 million parameters. With a 5,000-update adaptation budget, CoRe-WAM achieves 92.22% clean success across 50 RoboTwin 2.0 tasks, 3.56 percentage points above Motus; on randomized evaluation, it achieves 89.60% success, a 2.58-point gain. Integrating TraceDelta into a StarVLA-based policy improves clean success from 58.10% to 67.62%, supporting transfer of the temporal interface beyond Motus.",
+      "hs": 0,
+      "he": 1457,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2609.27314 ↗",
+      "url": "https://arxiv.org/pdf/2609.27314v2",
+      "q": "Check the linked paper before answering. Do the authors identify their OWN work as a contribution to aligning AI behavior with human intentions, preferences, values, safety constraints or authorized action? Accept variations of the word including misalignment. Exclude references to others' work, generic motivation, and technical alignment between features or modalities."
+    },
+    {
+      "id": "33c96e9c08",
+      "page": "alignment",
+      "claim": {
+        "id": "A3",
+        "short": "Parameter updates",
+        "text": "CoRe-WAM: Correspondence-Aligned Temporal Residuals for World Action Models"
+      },
+      "layer": "paragraph",
+      "ctx": "Comparing current and past observations helps robots understand scene changes and select subsequent actions during manipulation. However, comparing visual features at the same image location can mix different scene content when objects or the camera move. We introduce CoRe-WAM, a world-action model that incorporates correspondence-aligned visual changes through a parameter-efficient temporal interface. Its TraceDelta module uses correspondences from a frozen tracking model to transport historical visual features to current locations before computing signed differences in a shared pretrained feature space. Correspondence thus determines which historical content is compared with the present, rather than entering the policy as a separate trajectory representation. A lightweight adapter converts these differences into validity-gated residuals that supplement current visual conditioning, allowing the policy to use recent changes alongside current-scene information. Built on Motus, CoRe-WAM keeps the pretrained backbone weights frozen and optimizes 1.59 million parameters. With a 5,000-update adaptation budget, CoRe-WAM achieves 92.22% clean success across 50 RoboTwin 2.0 tasks, 3.56 percentage points above Motus; on randomized evaluation, it achieves 89.60% success, a 2.58-point gain. Integrating TraceDelta into a StarVLA-based policy improves clean success from 58.10% to 67.62%, supporting transfer of the temporal interface beyond Motus.",
+      "hs": 0,
+      "he": 1457,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2609.27314 ↗",
+      "url": "https://arxiv.org/pdf/2609.27314v2",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior by updating the acting model's parameters? Count a training objective, preference-optimization algorithm, fine-tuning, adapter, or model edit when this is how the studied method acts, even if the novel item is an algorithm rather than the weights themselves. Exclude routine training to support a different main contribution, cited methods, and training only an external guard, verifier or reward predictor."
+    },
+    {
+      "id": "87caacc3bf",
+      "page": "alignment",
+      "claim": {
+        "id": "A4",
+        "short": "Runtime supervision",
+        "text": "CoRe-WAM: Correspondence-Aligned Temporal Residuals for World Action Models"
+      },
+      "layer": "paragraph",
+      "ctx": "Comparing current and past observations helps robots understand scene changes and select subsequent actions during manipulation. However, comparing visual features at the same image location can mix different scene content when objects or the camera move. We introduce CoRe-WAM, a world-action model that incorporates correspondence-aligned visual changes through a parameter-efficient temporal interface. Its TraceDelta module uses correspondences from a frozen tracking model to transport historical visual features to current locations before computing signed differences in a shared pretrained feature space. Correspondence thus determines which historical content is compared with the present, rather than entering the policy as a separate trajectory representation. A lightweight adapter converts these differences into validity-gated residuals that supplement current visual conditioning, allowing the policy to use recent changes alongside current-scene information. Built on Motus, CoRe-WAM keeps the pretrained backbone weights frozen and optimizes 1.59 million parameters. With a 5,000-update adaptation budget, CoRe-WAM achieves 92.22% clean success across 50 RoboTwin 2.0 tasks, 3.56 percentage points above Motus; on randomized evaluation, it achieves 89.60% success, a 2.58-point gain. Integrating TraceDelta into a StarVLA-based policy improves clean success from 58.10% to 67.62%, supporting transfer of the temporal interface beyond Motus.",
+      "hs": 0,
+      "he": 1457,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2609.27314 ↗",
+      "url": "https://arxiv.org/pdf/2609.27314v2",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior through an external supervisor or harness at inference time? Count runtime filters, monitors with authority to intervene, tool permissions, or coordinating agents/tools when this is how the studied method acts, even if the novel item is an algorithm rather than a deployed harness. Exclude routine inference infrastructure supporting a different main contribution, cited methods, training-time supervision alone and soft decoding or activation steering alone."
+    },
+    {
+      "id": "bb634cef35",
+      "page": "alignment",
+      "claim": {
+        "id": "A1",
+        "short": "Behavior alignment",
+        "text": "Reducing Hallucinations in LLMs via Factuality-Aware Preference Learning"
+      },
+      "layer": "paragraph",
+      "ctx": "Preference alignment methods such as RLHF and Direct Preference Optimization (DPO) improve instruction following, but they can also reinforce hallucinations when preference judgments reward fluency and confidence over factual correctness. We introduce F-DPO (Factuality-aware Direct Preference Optimization), a simple extension of DPO that uses only binary factuality labels. F-DPO (i) applies a label-flipping transformation that corrects misordered preference pairs so the chosen response is never less factual than the rejected one, and (ii) adds a factuality-aware margin that emphasizes pairs with clear correctness differences, while reducing to standard DPO when both responses share the same factuality. We construct factuality-aware preference data by augmenting DPO pairs with binary factuality indicators and synthetic hallucinated variants. Across seven open-weight LLMs (1B-14B), F-DPO consistently improves factuality and reduces hallucination rates relative to both base models and standard DPO. On Qwen3-8B, F-DPO reduces hallucination rates by 5x(from 0.424 to 0.084) while improving factuality scores by 50% (from 5.26 to 7.90). F-DPO also generalizes to out-of-distribution benchmarks: on TruthfulQA, Qwen2.5-14B achieves +17% MC1 accuracy (0.500 to 0.585) and +49% MC2 accuracy (0.357 to 0.531). F-DPO requires no auxiliary reward model, token-level annotations, or multi-stage training.",
+      "hs": 0,
+      "he": 1407,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2601.03027 ↗",
+      "url": "https://arxiv.org/pdf/2601.03027v3",
+      "q": "Check the linked paper before answering. Is a central research question about making or assessing AI behavior conform to human intent, preferences, values, safety constraints or authorized actions? Include measurement and theory with these aims. Exclude generic capability, matching modalities or features, training convergence, label alignment, and papers invoking safety only as motivation."
+    },
+    {
+      "id": "f0b062756d",
+      "page": "alignment",
+      "claim": {
+        "id": "A2",
+        "short": "Author framing",
+        "text": "Reducing Hallucinations in LLMs via Factuality-Aware Preference Learning"
+      },
+      "layer": "paragraph",
+      "ctx": "Preference alignment methods such as RLHF and Direct Preference Optimization (DPO) improve instruction following, but they can also reinforce hallucinations when preference judgments reward fluency and confidence over factual correctness. We introduce F-DPO (Factuality-aware Direct Preference Optimization), a simple extension of DPO that uses only binary factuality labels. F-DPO (i) applies a label-flipping transformation that corrects misordered preference pairs so the chosen response is never less factual than the rejected one, and (ii) adds a factuality-aware margin that emphasizes pairs with clear correctness differences, while reducing to standard DPO when both responses share the same factuality. We construct factuality-aware preference data by augmenting DPO pairs with binary factuality indicators and synthetic hallucinated variants. Across seven open-weight LLMs (1B-14B), F-DPO consistently improves factuality and reduces hallucination rates relative to both base models and standard DPO. On Qwen3-8B, F-DPO reduces hallucination rates by 5x(from 0.424 to 0.084) while improving factuality scores by 50% (from 5.26 to 7.90). F-DPO also generalizes to out-of-distribution benchmarks: on TruthfulQA, Qwen2.5-14B achieves +17% MC1 accuracy (0.500 to 0.585) and +49% MC2 accuracy (0.357 to 0.531). F-DPO requires no auxiliary reward model, token-level annotations, or multi-stage training.",
+      "hs": 0,
+      "he": 1407,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2601.03027 ↗",
+      "url": "https://arxiv.org/pdf/2601.03027v3",
+      "q": "Check the linked paper before answering. Do the authors identify their OWN work as a contribution to aligning AI behavior with human intentions, preferences, values, safety constraints or authorized action? Accept variations of the word including misalignment. Exclude references to others' work, generic motivation, and technical alignment between features or modalities."
+    },
+    {
+      "id": "60cf7be0b5",
+      "page": "alignment",
+      "claim": {
+        "id": "A3",
+        "short": "Parameter updates",
+        "text": "Reducing Hallucinations in LLMs via Factuality-Aware Preference Learning"
+      },
+      "layer": "paragraph",
+      "ctx": "Preference alignment methods such as RLHF and Direct Preference Optimization (DPO) improve instruction following, but they can also reinforce hallucinations when preference judgments reward fluency and confidence over factual correctness. We introduce F-DPO (Factuality-aware Direct Preference Optimization), a simple extension of DPO that uses only binary factuality labels. F-DPO (i) applies a label-flipping transformation that corrects misordered preference pairs so the chosen response is never less factual than the rejected one, and (ii) adds a factuality-aware margin that emphasizes pairs with clear correctness differences, while reducing to standard DPO when both responses share the same factuality. We construct factuality-aware preference data by augmenting DPO pairs with binary factuality indicators and synthetic hallucinated variants. Across seven open-weight LLMs (1B-14B), F-DPO consistently improves factuality and reduces hallucination rates relative to both base models and standard DPO. On Qwen3-8B, F-DPO reduces hallucination rates by 5x(from 0.424 to 0.084) while improving factuality scores by 50% (from 5.26 to 7.90). F-DPO also generalizes to out-of-distribution benchmarks: on TruthfulQA, Qwen2.5-14B achieves +17% MC1 accuracy (0.500 to 0.585) and +49% MC2 accuracy (0.357 to 0.531). F-DPO requires no auxiliary reward model, token-level annotations, or multi-stage training.",
+      "hs": 0,
+      "he": 1407,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2601.03027 ↗",
+      "url": "https://arxiv.org/pdf/2601.03027v3",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior by updating the acting model's parameters? Count a training objective, preference-optimization algorithm, fine-tuning, adapter, or model edit when this is how the studied method acts, even if the novel item is an algorithm rather than the weights themselves. Exclude routine training to support a different main contribution, cited methods, and training only an external guard, verifier or reward predictor."
+    },
+    {
+      "id": "f004ed5426",
+      "page": "alignment",
+      "claim": {
+        "id": "A4",
+        "short": "Runtime supervision",
+        "text": "Reducing Hallucinations in LLMs via Factuality-Aware Preference Learning"
+      },
+      "layer": "paragraph",
+      "ctx": "Preference alignment methods such as RLHF and Direct Preference Optimization (DPO) improve instruction following, but they can also reinforce hallucinations when preference judgments reward fluency and confidence over factual correctness. We introduce F-DPO (Factuality-aware Direct Preference Optimization), a simple extension of DPO that uses only binary factuality labels. F-DPO (i) applies a label-flipping transformation that corrects misordered preference pairs so the chosen response is never less factual than the rejected one, and (ii) adds a factuality-aware margin that emphasizes pairs with clear correctness differences, while reducing to standard DPO when both responses share the same factuality. We construct factuality-aware preference data by augmenting DPO pairs with binary factuality indicators and synthetic hallucinated variants. Across seven open-weight LLMs (1B-14B), F-DPO consistently improves factuality and reduces hallucination rates relative to both base models and standard DPO. On Qwen3-8B, F-DPO reduces hallucination rates by 5x(from 0.424 to 0.084) while improving factuality scores by 50% (from 5.26 to 7.90). F-DPO also generalizes to out-of-distribution benchmarks: on TruthfulQA, Qwen2.5-14B achieves +17% MC1 accuracy (0.500 to 0.585) and +49% MC2 accuracy (0.357 to 0.531). F-DPO requires no auxiliary reward model, token-level annotations, or multi-stage training.",
+      "hs": 0,
+      "he": 1407,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2601.03027 ↗",
+      "url": "https://arxiv.org/pdf/2601.03027v3",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior through an external supervisor or harness at inference time? Count runtime filters, monitors with authority to intervene, tool permissions, or coordinating agents/tools when this is how the studied method acts, even if the novel item is an algorithm rather than a deployed harness. Exclude routine inference infrastructure supporting a different main contribution, cited methods, training-time supervision alone and soft decoding or activation steering alone."
+    },
+    {
+      "id": "0878b08f5e",
+      "page": "alignment",
+      "claim": {
+        "id": "A1",
+        "short": "Behavior alignment",
+        "text": "ReactEMG: Stable, Low-Latency Intent Detection from sEMG via Masked Modeling"
+      },
+      "layer": "paragraph",
+      "ctx": "Surface electromyography (sEMG) signals show promise for effective human-machine interfaces, particularly in rehabilitation and prosthetics. However, challenges remain in developing systems that respond quickly to user intent, produce stable flicker-free output suitable for device control, and work across different subjects without time-consuming calibration. In this work, we propose a framework for EMG-based intent detection that addresses these challenges. We cast intent detection as per-timestep segmentation of continuous sEMG streams, assigning labels as gestures unfold in real time. We introduce a masked modeling training strategy that aligns muscle activations with their corresponding user intents, enabling rapid onset detection and stable tracking of ongoing gestures. In evaluations against baseline methods, using metrics that capture accuracy, latency and stability for device control, our approach achieves state-of-the-art performance in zero-shot conditions. These results demonstrate its potential for wearable robotics and next-generation prosthetic systems. Our project website, video, code, and dataset are available at: https://reactemg.github.io/",
+      "hs": 0,
+      "he": 1175,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2506.19815 ↗",
+      "url": "https://arxiv.org/pdf/2506.19815v6",
+      "q": "Check the linked paper before answering. Is a central research question about making or assessing AI behavior conform to human intent, preferences, values, safety constraints or authorized actions? Include measurement and theory with these aims. Exclude generic capability, matching modalities or features, training convergence, label alignment, and papers invoking safety only as motivation."
+    },
+    {
+      "id": "95d53e7990",
+      "page": "alignment",
+      "claim": {
+        "id": "A2",
+        "short": "Author framing",
+        "text": "ReactEMG: Stable, Low-Latency Intent Detection from sEMG via Masked Modeling"
+      },
+      "layer": "paragraph",
+      "ctx": "Surface electromyography (sEMG) signals show promise for effective human-machine interfaces, particularly in rehabilitation and prosthetics. However, challenges remain in developing systems that respond quickly to user intent, produce stable flicker-free output suitable for device control, and work across different subjects without time-consuming calibration. In this work, we propose a framework for EMG-based intent detection that addresses these challenges. We cast intent detection as per-timestep segmentation of continuous sEMG streams, assigning labels as gestures unfold in real time. We introduce a masked modeling training strategy that aligns muscle activations with their corresponding user intents, enabling rapid onset detection and stable tracking of ongoing gestures. In evaluations against baseline methods, using metrics that capture accuracy, latency and stability for device control, our approach achieves state-of-the-art performance in zero-shot conditions. These results demonstrate its potential for wearable robotics and next-generation prosthetic systems. Our project website, video, code, and dataset are available at: https://reactemg.github.io/",
+      "hs": 0,
+      "he": 1175,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2506.19815 ↗",
+      "url": "https://arxiv.org/pdf/2506.19815v6",
+      "q": "Check the linked paper before answering. Do the authors identify their OWN work as a contribution to aligning AI behavior with human intentions, preferences, values, safety constraints or authorized action? Accept variations of the word including misalignment. Exclude references to others' work, generic motivation, and technical alignment between features or modalities."
+    },
+    {
+      "id": "00242e2d01",
+      "page": "alignment",
+      "claim": {
+        "id": "A3",
+        "short": "Parameter updates",
+        "text": "ReactEMG: Stable, Low-Latency Intent Detection from sEMG via Masked Modeling"
+      },
+      "layer": "paragraph",
+      "ctx": "Surface electromyography (sEMG) signals show promise for effective human-machine interfaces, particularly in rehabilitation and prosthetics. However, challenges remain in developing systems that respond quickly to user intent, produce stable flicker-free output suitable for device control, and work across different subjects without time-consuming calibration. In this work, we propose a framework for EMG-based intent detection that addresses these challenges. We cast intent detection as per-timestep segmentation of continuous sEMG streams, assigning labels as gestures unfold in real time. We introduce a masked modeling training strategy that aligns muscle activations with their corresponding user intents, enabling rapid onset detection and stable tracking of ongoing gestures. In evaluations against baseline methods, using metrics that capture accuracy, latency and stability for device control, our approach achieves state-of-the-art performance in zero-shot conditions. These results demonstrate its potential for wearable robotics and next-generation prosthetic systems. Our project website, video, code, and dataset are available at: https://reactemg.github.io/",
+      "hs": 0,
+      "he": 1175,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2506.19815 ↗",
+      "url": "https://arxiv.org/pdf/2506.19815v6",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior by updating the acting model's parameters? Count a training objective, preference-optimization algorithm, fine-tuning, adapter, or model edit when this is how the studied method acts, even if the novel item is an algorithm rather than the weights themselves. Exclude routine training to support a different main contribution, cited methods, and training only an external guard, verifier or reward predictor."
+    },
+    {
+      "id": "b8b6e39a68",
+      "page": "alignment",
+      "claim": {
+        "id": "A4",
+        "short": "Runtime supervision",
+        "text": "ReactEMG: Stable, Low-Latency Intent Detection from sEMG via Masked Modeling"
+      },
+      "layer": "paragraph",
+      "ctx": "Surface electromyography (sEMG) signals show promise for effective human-machine interfaces, particularly in rehabilitation and prosthetics. However, challenges remain in developing systems that respond quickly to user intent, produce stable flicker-free output suitable for device control, and work across different subjects without time-consuming calibration. In this work, we propose a framework for EMG-based intent detection that addresses these challenges. We cast intent detection as per-timestep segmentation of continuous sEMG streams, assigning labels as gestures unfold in real time. We introduce a masked modeling training strategy that aligns muscle activations with their corresponding user intents, enabling rapid onset detection and stable tracking of ongoing gestures. In evaluations against baseline methods, using metrics that capture accuracy, latency and stability for device control, our approach achieves state-of-the-art performance in zero-shot conditions. These results demonstrate its potential for wearable robotics and next-generation prosthetic systems. Our project website, video, code, and dataset are available at: https://reactemg.github.io/",
+      "hs": 0,
+      "he": 1175,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2506.19815 ↗",
+      "url": "https://arxiv.org/pdf/2506.19815v6",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior through an external supervisor or harness at inference time? Count runtime filters, monitors with authority to intervene, tool permissions, or coordinating agents/tools when this is how the studied method acts, even if the novel item is an algorithm rather than a deployed harness. Exclude routine inference infrastructure supporting a different main contribution, cited methods, training-time supervision alone and soft decoding or activation steering alone."
+    },
+    {
+      "id": "2cfa008be0",
+      "page": "alignment",
+      "claim": {
+        "id": "A1",
+        "short": "Behavior alignment",
+        "text": "Towards Robust Alignment of Language Models: Distributionally Robustifying Direct Preference Optimization"
+      },
+      "layer": "paragraph",
+      "ctx": "This study addresses the challenge of noise in training datasets for Direct Preference Optimization (DPO), a method for aligning Large Language Models (LLMs) with human preferences. We categorize noise into pointwise noise, which includes low-quality data points, and pairwise noise, which encompasses erroneous data pair associations that affect preference rankings. Utilizing Distributionally Robust Optimization (DRO), we enhance DPO's resilience to these types of noise. Our theoretical insights reveal that DPO inherently embeds DRO principles, conferring robustness to pointwise noise, with the regularization coefficient $\\beta$ playing a critical role in its noise resistance. Extending this framework, we introduce Distributionally Robustifying DPO (Dr. DPO), which integrates pairwise robustness by optimizing against worst-case pairwise scenarios. The novel hyperparameter $\\beta'$ in Dr. DPO allows for fine-tuned control over data pair reliability, providing a strategic balance between exploration and exploitation in noisy training environments. Empirical evaluations demonstrate that Dr. DPO substantially improves the quality of generated text and response accuracy in preference datasets, showcasing enhanced performance in both noisy and noise-free settings. The code is available at https://github.com/junkangwu/Dr_DPO.",
+      "hs": 0,
+      "he": 1339,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2407.07880 ↗",
+      "url": "https://arxiv.org/pdf/2407.07880v2",
+      "q": "Check the linked paper before answering. Is a central research question about making or assessing AI behavior conform to human intent, preferences, values, safety constraints or authorized actions? Include measurement and theory with these aims. Exclude generic capability, matching modalities or features, training convergence, label alignment, and papers invoking safety only as motivation."
+    },
+    {
+      "id": "212515bc25",
+      "page": "alignment",
+      "claim": {
+        "id": "A2",
+        "short": "Author framing",
+        "text": "Towards Robust Alignment of Language Models: Distributionally Robustifying Direct Preference Optimization"
+      },
+      "layer": "paragraph",
+      "ctx": "This study addresses the challenge of noise in training datasets for Direct Preference Optimization (DPO), a method for aligning Large Language Models (LLMs) with human preferences. We categorize noise into pointwise noise, which includes low-quality data points, and pairwise noise, which encompasses erroneous data pair associations that affect preference rankings. Utilizing Distributionally Robust Optimization (DRO), we enhance DPO's resilience to these types of noise. Our theoretical insights reveal that DPO inherently embeds DRO principles, conferring robustness to pointwise noise, with the regularization coefficient $\\beta$ playing a critical role in its noise resistance. Extending this framework, we introduce Distributionally Robustifying DPO (Dr. DPO), which integrates pairwise robustness by optimizing against worst-case pairwise scenarios. The novel hyperparameter $\\beta'$ in Dr. DPO allows for fine-tuned control over data pair reliability, providing a strategic balance between exploration and exploitation in noisy training environments. Empirical evaluations demonstrate that Dr. DPO substantially improves the quality of generated text and response accuracy in preference datasets, showcasing enhanced performance in both noisy and noise-free settings. The code is available at https://github.com/junkangwu/Dr_DPO.",
+      "hs": 0,
+      "he": 1339,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2407.07880 ↗",
+      "url": "https://arxiv.org/pdf/2407.07880v2",
+      "q": "Check the linked paper before answering. Do the authors identify their OWN work as a contribution to aligning AI behavior with human intentions, preferences, values, safety constraints or authorized action? Accept variations of the word including misalignment. Exclude references to others' work, generic motivation, and technical alignment between features or modalities."
+    },
+    {
+      "id": "a36a76ea6a",
+      "page": "alignment",
+      "claim": {
+        "id": "A3",
+        "short": "Parameter updates",
+        "text": "Towards Robust Alignment of Language Models: Distributionally Robustifying Direct Preference Optimization"
+      },
+      "layer": "paragraph",
+      "ctx": "This study addresses the challenge of noise in training datasets for Direct Preference Optimization (DPO), a method for aligning Large Language Models (LLMs) with human preferences. We categorize noise into pointwise noise, which includes low-quality data points, and pairwise noise, which encompasses erroneous data pair associations that affect preference rankings. Utilizing Distributionally Robust Optimization (DRO), we enhance DPO's resilience to these types of noise. Our theoretical insights reveal that DPO inherently embeds DRO principles, conferring robustness to pointwise noise, with the regularization coefficient $\\beta$ playing a critical role in its noise resistance. Extending this framework, we introduce Distributionally Robustifying DPO (Dr. DPO), which integrates pairwise robustness by optimizing against worst-case pairwise scenarios. The novel hyperparameter $\\beta'$ in Dr. DPO allows for fine-tuned control over data pair reliability, providing a strategic balance between exploration and exploitation in noisy training environments. Empirical evaluations demonstrate that Dr. DPO substantially improves the quality of generated text and response accuracy in preference datasets, showcasing enhanced performance in both noisy and noise-free settings. The code is available at https://github.com/junkangwu/Dr_DPO.",
+      "hs": 0,
+      "he": 1339,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2407.07880 ↗",
+      "url": "https://arxiv.org/pdf/2407.07880v2",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior by updating the acting model's parameters? Count a training objective, preference-optimization algorithm, fine-tuning, adapter, or model edit when this is how the studied method acts, even if the novel item is an algorithm rather than the weights themselves. Exclude routine training to support a different main contribution, cited methods, and training only an external guard, verifier or reward predictor."
+    },
+    {
+      "id": "b3a6cea9de",
+      "page": "alignment",
+      "claim": {
+        "id": "A4",
+        "short": "Runtime supervision",
+        "text": "Towards Robust Alignment of Language Models: Distributionally Robustifying Direct Preference Optimization"
+      },
+      "layer": "paragraph",
+      "ctx": "This study addresses the challenge of noise in training datasets for Direct Preference Optimization (DPO), a method for aligning Large Language Models (LLMs) with human preferences. We categorize noise into pointwise noise, which includes low-quality data points, and pairwise noise, which encompasses erroneous data pair associations that affect preference rankings. Utilizing Distributionally Robust Optimization (DRO), we enhance DPO's resilience to these types of noise. Our theoretical insights reveal that DPO inherently embeds DRO principles, conferring robustness to pointwise noise, with the regularization coefficient $\\beta$ playing a critical role in its noise resistance. Extending this framework, we introduce Distributionally Robustifying DPO (Dr. DPO), which integrates pairwise robustness by optimizing against worst-case pairwise scenarios. The novel hyperparameter $\\beta'$ in Dr. DPO allows for fine-tuned control over data pair reliability, providing a strategic balance between exploration and exploitation in noisy training environments. Empirical evaluations demonstrate that Dr. DPO substantially improves the quality of generated text and response accuracy in preference datasets, showcasing enhanced performance in both noisy and noise-free settings. The code is available at https://github.com/junkangwu/Dr_DPO.",
+      "hs": 0,
+      "he": 1339,
+      "truncated": false,
+      "source": "Open full paper · arxiv:2407.07880 ↗",
+      "url": "https://arxiv.org/pdf/2407.07880v2",
+      "q": "Check the linked paper before answering. Is a central contribution to propose, compare, analyze or experimentally test a method for shaping behavior through an external supervisor or harness at inference time? Count runtime filters, monitors with authority to intervene, tool permissions, or coordinating agents/tools when this is how the studied method acts, even if the novel item is an algorithm rather than a deployed harness. Exclude routine inference infrastructure supporting a different main contribution, cited methods, training-time supervision alone and soft decoding or activation steering alone."
+    }
+  ]
+};
+const $=id=>document.getElementById(id),items=data.items,key='sciphi-offline-'+data.batch;
+let answers={},saved=true;
+try{answers=JSON.parse(localStorage.getItem(key)||'{}')}catch{saved=false}
+let pos=items.findIndex(i=>!answers[i.id]);if(pos<0)pos=items.length;
+function draw(){
+ const it=items[pos],n=Object.keys(answers).length;
+ $('progress').max=items.length;
+ $('counter').textContent=it?'Paper '+(1+Math.floor(pos/4))+' of '+items.length/4+' · Question '+(1+pos%4)+'/4':'End of queue';
+ $('progress').value=n;$('prev').disabled=pos===0;$('next').disabled=!it;$('card').hidden=!it;
+ $('status').textContent=n+' of '+items.length+' answered. '+(saved?'Saved on this device.':'Browser storage unavailable. Export before closing.');
+ if(!it)return;
+ $('title').textContent=it.claim.text;$('name').textContent=it.claim.short;$('question').textContent=it.q;
+ if($('pdf').href!==it.url)$('context').open=false;
+ $('pdf').href=it.url;$('pdf').textContent=it.source;$('abstract').textContent=it.ctx;
+ $('options').replaceChildren();
+ ['Strong no','Somewhat no','Unsure','Somewhat yes','Strong yes'].forEach((label,i)=>{
+   const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(answers[it.id]?.answer===i-2));
+   b.onclick=()=>{answers[it.id]={kind:'relevance',via:'offline',batch:data.batch,item:{id:it.id,page:it.page,claim:it.claim.id,layer:it.layer},answer:i-2,ts:new Date().toISOString()};
+    try{localStorage.setItem(key,JSON.stringify(answers));saved=true}catch{saved=false}pos++;draw()};
+   $('options').append(b);
+ });
+}
+$('prev').onclick=()=>{pos--;draw()};$('next').onclick=()=>{pos++;draw()};
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(Object.values(answers).map(x=>JSON.stringify(x)+'\n'),{type:'application/x-ndjson'}));a.download=data.batch+'-answers.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+draw();
+</script></html>
